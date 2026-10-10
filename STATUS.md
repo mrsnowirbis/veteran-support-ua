@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-10: local, unpublished stories watercolor experiment on
+- 2026-10-10: owner-approved stories watercolor design on
   codex/stories-watercolor-experiment, created from current main d038749.
   Both approved About (PR #26/a5abf31) and recovery (PR #27/d038749)
   publications are present in main and remain unchanged.
@@ -28,8 +28,14 @@
   (441 gzip). No content, CMS/OAuth, CI/Cloudflare or architecture changes.
   npm audit retains nine existing findings (seven high, two moderate),
   without unrelated remediation. Screenshots/report: ignored outputs/stories-art;
-  QA helpers in work/. Local experiment only: no push, PR, merge or publication.
-  Other browser engines have not been checked. Awaiting owner visual approval.
+  QA helpers in work/. Publication authorised after desktop/390/320 review.
+  Release checks repeated after synchronising with current main d038749:
+  build, lint, TypeScript and four existing unit tests pass. Diff is limited
+  to /istorii/, the two approved WebP images and STATUS.md; all other 26 HTML
+  files and existing assets remain byte-identical. Publication follows
+  required PR CI, existing main protection and automatic Pages deployment.
+  No approved design, content, dependency or architecture changes.
+  Other browser engines have not been checked.
 
 - 2026-10-10: owner-approved recovery watercolor design on
   codex/recovery-watercolor-experiment, created from current main a5abf31.

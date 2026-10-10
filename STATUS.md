@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-11: local help watercolor experiment on
+- 2026-10-11: owner-approved help watercolor design on
   codex/help-watercolor-experiment, created from freshly fetched main 7a87bb5.
   All seven previous artistic designs are published and remain unchanged.
   Volunteer post-release local documentation stays preserved on its own branch.
@@ -34,8 +34,17 @@
   architecture changes; no new JS/services. npm audit retains nine existing
   findings (seven high, two moderate), without unrelated fixes.
   Screenshots/reports: ignored outputs/help-art; QA helpers: work/. Other
-  browser engines are untested. Local commit only; no push, PR, merge or
-  publication. Awaiting owner visual approval.
+  browser engines are untested. Owner approved commit 14096f2 for publication
+  after desktop/390/320 visual review. Release checks repeated against freshly
+  fetched main 7a87bb5: build, lint, TypeScript and all nine existing unit
+  tests pass. Diff remains only pidtrymaty.astro, two approved WebP and
+  STATUS.md; 26 other HTML files and all existing assets remain byte-identical.
+  Production baseline records 26 unrelated routes and the help page at
+  1600/390/320, including text, preliminary-content notice, block order,
+  typography, links, ARIA and reading-content geometry. No forms are added.
+  Publication follows mandatory PR CI, strict up-to-date status checks,
+  admin-enforced main protection and resolved conversations, with zero
+  required reviewer approvals, then automatic Cloudflare Pages deployment.
 
 - 2026-10-11: owner-approved volunteer watercolor design on
   codex/volunteer-watercolor-experiment, created from freshly fetched main

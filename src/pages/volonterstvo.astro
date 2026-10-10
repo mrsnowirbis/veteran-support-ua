@@ -13,8 +13,20 @@ const sections = [
 ]
 ---
 
-<DefaultLayout title="Стати волонтером" description="Ваш час і навички можуть стати підтримкою для інших."
-  ><PageIntro title="Стати волонтером" description="Ваш час і навички можуть стати підтримкою для інших." /><div
+<DefaultLayout title="Стати волонтером" description="Ваш час і навички можуть стати підтримкою для інших.">
+  <div class="volunteer-hero">
+    <PageIntro title="Стати волонтером" description="Ваш час і навички можуть стати підтримкою для інших." />
+    <picture class="volunteer-art">
+      <source
+        media="(max-width: 900px)"
+        srcset="/images/volunteer-bridge-together-mobile.webp"
+        type="image/webp"
+        width="780"
+        height="441"
+      />
+      <img src="/images/volunteer-bridge-together.webp" width="1600" height="640" alt="" aria-hidden="true" decoding="async" />
+    </picture>
+  </div><div
     class="shell section reading"
   >
     <p class="notice">Попередній зміст: тексти та фактичні відомості ще потребують погодження командою.</p>{
@@ -29,3 +41,70 @@ const sections = [
     }<a class="button" href="/kontakty">Перейти до контактів →</a>
   </div></DefaultLayout
 >
+
+<style>
+  .volunteer-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(380px, 36vw, 640px);
+    background: var(--background-color);
+  }
+
+  .volunteer-hero :global(.page-intro) {
+    background: transparent;
+  }
+
+  .volunteer-hero :global(.page-intro h1) {
+    max-width: min(42%, 32rem);
+  }
+
+  .volunteer-hero :global(.page-intro .lead) {
+    max-width: min(36%, 28rem);
+  }
+
+  .volunteer-art {
+    position: absolute;
+    z-index: -1;
+    inset: 7% 0;
+    display: block;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent 36%, black 48%), linear-gradient(transparent, black 12%, black 88%, transparent);
+    mask-composite: intersect;
+  }
+
+  .volunteer-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+  }
+
+  @media (max-width: 900px) {
+    .volunteer-hero {
+      min-height: 0;
+    }
+
+    .volunteer-hero :global(.page-intro) {
+      padding-block-end: 24px;
+    }
+
+    .volunteer-hero :global(.page-intro h1) {
+      max-width: 25ch;
+    }
+
+    .volunteer-hero :global(.page-intro .lead) {
+      max-width: 57ch;
+    }
+
+    .volunteer-art {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 780 / 441;
+      mask-image: linear-gradient(transparent, black 10%, black 94%, transparent);
+    }
+
+    .volunteer-art img {
+      height: auto;
+    }
+  }
+</style>

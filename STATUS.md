@@ -1,5 +1,42 @@
 # DONE
 
+- 2026-10-11: local volunteer watercolor experiment on
+  codex/volunteer-watercolor-experiment, created from freshly fetched main
+  8aec9dd. All six published artistic pages are present and remain unchanged.
+  Previous events post-release documentation is preserved on its own branch.
+  Actual route /volonterstvo/; source src/pages/volonterstvo.astro. Existing
+  title, description, notice, participation text and contact link retained.
+  Supplied «Міст, який будуємо разом» illustration is a decorative picture
+  following the existing About page approach: HTML copy left/artwork right
+  on desktop, copy above artwork on mobile. Route-local CSS dissolves the
+  watercolor edges into the existing milk background. No image generation,
+  replacement people or CSS imitation. Desktop title wraps into two lines.
+  Hero is 576px at 1600, capped at 640px; mobile artwork is about 221/181px
+  at 390/320. Bridge, all five illustrated volunteers and both river banks
+  remain visible; fine details are smaller on mobile.
+  Existing Sharp WebP quality 82/effort 6 converts the 2,806,787-byte 1983x793
+  PNG to volunteer-bridge-together.webp (1600x640, 224,054 bytes) and
+  volunteer-bridge-together-mobile.webp (780x441, 123,528 bytes). Mobile crop
+  starts at x=580 and retains the complete source height. Original is not
+  copied into the site. No EXIF/XMP/ICC metadata (including EXIF GPS) survives.
+  Picture selects exactly one appropriate WebP. Empty alt, aria-hidden and
+  pointer-events none preserve the screen-reader tree and keyboard targets.
+  PASS: build, lint, TypeScript, all four site unit tests and all five existing
+  OAuth Worker tests. Before/after Edge/Chromium QA at 1600/390/320 verifies
+  preserved text, semantic content, typography, SEO, scripts, Header/Footer,
+  links, reading-content geometry and ARIA. Actual Tab focus and Enter contact
+  navigation pass at all three widths (HTTP 200, correct destination/title).
+  No horizontal overflow, text overlap or console/CSP errors. Additional
+  900/901/1024 contrast/overflow checks pass; minimum hero-copy contrast 7.42:1.
+  Only volunteer index HTML changes in build; all other 26 HTML files and
+  every existing asset are byte-identical to main. New local CSS is 1,277
+  bytes (454 gzip). No homepage/other artistic page, CMS/schema, OAuth,
+  CI/Cloudflare, dependency or architecture changes; no JS/services added.
+  npm audit retains nine existing findings (seven high, two moderate), with
+  no unrelated remediation. Screenshots and reports: ignored
+  outputs/volunteer-art; QA helpers: work/. Other browser engines are untested.
+  Local commit only; no push, PR, merge or publication. Awaiting visual approval.
+
 - 2026-10-11: owner-approved events watercolor design on
   codex/events-watercolor-experiment, created from freshly fetched main
   8f2a7c8. All five earlier artistic designs, including published education

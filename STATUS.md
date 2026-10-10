@@ -1,5 +1,39 @@
 # DONE
 
+- 2026-10-10: owner-approved recovery watercolor design on
+  codex/recovery-watercolor-experiment, created from current main a5abf31.
+  Actual route /vidnovlennia/ and file src/pages/vidnovlennia/index.astro.
+  Owner-supplied «Шлях до світла» illustration decorates the existing PageIntro
+  through route-only CSS. Shared ListingPage, all HTML content/categories/cards,
+  typography, navigation, scripts, metadata and accessibility tree stay intact.
+  Desktop copy sits left of the landscape; mobile artwork follows the copy.
+  Local masks blend it into milk paper; no new component, JS or dependency.
+  Existing Sharp WebP quality 82/effort 6 converts the 2,774,669-byte 1983x793
+  PNG to recovery-path-to-light.webp (1600x640, 196,368 bytes) and the right-side
+  mobile crop (780x571, 148,616 bytes). No EXIF/XMP/ICC metadata; source not copied
+  into the site. Only the selected variant loads. Empty CSS pseudo-element
+  content excludes the decoration from screen readers and pointer input.
+  Mobile crop retains the path and sunrise, verified at both 390 and 320px.
+  PASS: build, lint, TypeScript, all four existing unit tests, before/after
+  Edge/Chromium QA at 1600/390/320 for content/markup/type/SEO/scripts/images/
+  Header/Footer/ARIA, category anchors/focus, no overflow or console/CSP errors.
+  Additional 900/901/1024 checks pass; minimum measured hero-copy contrast 7.42:1.
+  Only recovery index HTML changes in the build; all other 26 HTML files and
+  existing assets remain byte-identical, including About/home/CMS/detail pages.
+  New route-only CSS is 928 bytes (445 gzip). Existing YouTube thumbnail requests
+  remain; no new external service/request. npm audit retains nine existing
+  findings (seven high, two moderate), without dependency changes/remediation.
+  Screenshots/reports stay ignored in outputs/recovery-art; local QA in work/.
+  No Header/Footer, About, content, CMS/OAuth, CI/Cloudflare or architecture edits.
+  Publication authorised by the owner after desktop/390/320 visual review.
+  Release checks repeated after synchronising with current main a5abf31:
+  build, lint, TypeScript and all four existing unit tests pass. Diff remains
+  only this route, the two optimized WebP images and STATUS.md. All other 26
+  generated HTML files and existing assets are byte-identical to main.
+  Publication uses required PR CI, existing main protection and automatic
+  Pages deployment. No design, content or dependency changes. Other browser
+  engines have not been checked.
+
 - 2026-10-10: owner-approved «Про нас» watercolor integration on
   codex/about-watercolor-experiment, continuing the CSS experiment afd4a13.
   pro-nas.astro replaces the pigment pseudo-elements/title stroke with the

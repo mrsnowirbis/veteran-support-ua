@@ -1,5 +1,51 @@
 # DONE
 
+- 2026-10-11: owner-approved help watercolor design on
+  codex/help-watercolor-experiment, created from freshly fetched main 7a87bb5.
+  All seven previous artistic designs are published and remain unchanged.
+  Volunteer post-release local documentation stays preserved on its own branch.
+  Actual route /pidtrymaty/; source src/pages/pidtrymaty.astro. Existing title,
+  description, four sections, preliminary-content notice and contact button
+  retained. Supplied «Кожен внесок має значення» illustration is a decorative
+  picture following the published volunteer/About approach: HTML copy left,
+  artwork right on desktop; copy above artwork on mobile. Route-local CSS
+  blends watercolor edges into milk paper. No generation or alternative art.
+  Hero is 576px at 1600, capped at 640px. Mobile artwork is about 221/181px
+  at 390/320; the full heart and all five hands remain recognizable. Small
+  mosaic details shrink on mobile, without losing the composition's meaning.
+  Existing Sharp WebP quality 82/effort 6 converts the 2,511,870-byte 1983x793
+  PNG to help-contribution-heart.webp (1600x640, 173,890 bytes) and
+  help-contribution-heart-mobile.webp (780x441, 97,000 bytes). Mobile crop
+  starts at x=580 and preserves source height. Original is not copied into
+  the site; EXIF/XMP/ICC metadata, including EXIF GPS, absent. Exactly one
+  appropriate WebP loads. Empty alt, aria-hidden and pointer-events none
+  preserve the screen-reader tree and keyboard navigation.
+  PASS: build, lint, TypeScript, four site unit tests and five OAuth Worker
+  tests. Before/after Edge/Chromium QA at 1600/390/320 verifies unchanged
+  text, semantic content, typography, SEO, scripts, Header/Footer, links,
+  reading-content geometry and ARIA. Actual Tab focus and Enter contact
+  navigation pass at all three widths (HTTP 200, correct destination/title).
+  No console/CSP errors, external requests, horizontal overflow or mobile
+  text overlap. Additional 900/901/1024 checks pass; minimum hero-copy
+  contrast 7.42:1. Only help index HTML changes in the build; all other 26
+  HTML files and all existing assets are byte-identical to main. New local
+  CSS: 1,217 bytes (451 gzip). No new donation details, QR/payment mechanisms
+  or forms. No other page, CMS/schema, OAuth, CI/Cloudflare, dependency or
+  architecture changes; no new JS/services. npm audit retains nine existing
+  findings (seven high, two moderate), without unrelated fixes.
+  Screenshots/reports: ignored outputs/help-art; QA helpers: work/. Other
+  browser engines are untested. Owner approved commit 14096f2 for publication
+  after desktop/390/320 visual review. Release checks repeated against freshly
+  fetched main 7a87bb5: build, lint, TypeScript and all nine existing unit
+  tests pass. Diff remains only pidtrymaty.astro, two approved WebP and
+  STATUS.md; 26 other HTML files and all existing assets remain byte-identical.
+  Production baseline records 26 unrelated routes and the help page at
+  1600/390/320, including text, preliminary-content notice, block order,
+  typography, links, ARIA and reading-content geometry. No forms are added.
+  Publication follows mandatory PR CI, strict up-to-date status checks,
+  admin-enforced main protection and resolved conversations, with zero
+  required reviewer approvals, then automatic Cloudflare Pages deployment.
+
 - 2026-10-11: owner-approved volunteer watercolor design on
   codex/volunteer-watercolor-experiment, created from freshly fetched main
   8aec9dd. All six published artistic pages are present and remain unchanged.

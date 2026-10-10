@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-10: local, unpublished recovery watercolor experiment on
+- 2026-10-10: owner-approved recovery watercolor design on
   codex/recovery-watercolor-experiment, created from current main a5abf31.
   Actual route /vidnovlennia/ and file src/pages/vidnovlennia/index.astro.
   Owner-supplied «Шлях до світла» illustration decorates the existing PageIntro
@@ -25,8 +25,14 @@
   findings (seven high, two moderate), without dependency changes/remediation.
   Screenshots/reports stay ignored in outputs/recovery-art; local QA in work/.
   No Header/Footer, About, content, CMS/OAuth, CI/Cloudflare or architecture edits.
-  No PR, merge, push or publication. Awaiting owner visual approval. Other
-  browser engines have not been checked.
+  Publication authorised by the owner after desktop/390/320 visual review.
+  Release checks repeated after synchronising with current main a5abf31:
+  build, lint, TypeScript and all four existing unit tests pass. Diff remains
+  only this route, the two optimized WebP images and STATUS.md. All other 26
+  generated HTML files and existing assets are byte-identical to main.
+  Publication uses required PR CI, existing main protection and automatic
+  Pages deployment. No design, content or dependency changes. Other browser
+  engines have not been checked.
 
 - 2026-10-10: owner-approved «Про нас» watercolor integration on
   codex/about-watercolor-experiment, continuing the CSS experiment afd4a13.

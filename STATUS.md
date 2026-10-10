@@ -1,5 +1,54 @@
 # DONE
 
+- 2026-10-11: owner-approved events watercolor design on
+  codex/events-watercolor-experiment, created from freshly fetched main
+  8f2a7c8. All five earlier artistic designs, including published education
+  PR #30, are present in main and remain unchanged. Actual route /podii/ and
+  source src/pages/podii/index.astro; existing title and description retained.
+  Supplied «Разом створюємо майбутнє» mosaic illustration decorates the existing
+  PageIntro through route-only CSS. Desktop HTML copy sits left of the group;
+  mobile copy precedes the artwork. Local masks blend it into milk paper.
+  Desktop hero is 576px at 1600, capped at 640px; mobile artwork bands are
+  about 221/181px at 390/320. Mosaic and all five illustrated participants,
+  including the wheelchair user within the group, remain visible; no people
+  are redrawn or replaced. Shared components, fonts, colors, navigation,
+  scripts, SEO and ARIA remain unchanged; no JS/dependencies/services added.
+  Existing Sharp WebP quality 82/effort 6 converts the 2,734,330-byte 1983x793
+  PNG to events-together-mosaic.webp (1600x640, 205,748 bytes) and
+  events-together-mosaic-mobile.webp (780x441, 112,754 bytes). Mobile crop
+  starts at x=580 and retains the source height. Source is not copied into
+  the site; optimized assets have no EXIF/XMP/ICC metadata. Exactly one
+  appropriate variant loads. Empty non-interactive CSS pseudo-element
+  content leaves the accessibility tree intact.
+  PASS: build, lint, TypeScript and all four existing unit tests; before/after
+  Edge/Chromium QA at 1600/390/320 for content/markup/type/SEO/scripts/images/
+  Header/Footer/ARIA, visible focus, no overflow or console/CSP errors.
+  Additional 900/901/1024 checks pass; minimum hero-copy contrast 7.42:1
+  across all six widths. All three real events retain names, dates/time,
+  descriptions, photos, links, grouping, sorting, card dimensions and spacing.
+  Keyboard activation opens all three existing event detail routes with HTTP
+  200 and correct titles. Dates were not corrected or otherwise changed.
+  Only events index HTML changes in the build; all other 26 HTML files and
+  existing assets are byte-identical to main. New route-only CSS: 970 bytes
+  (459 gzip). No content/events collection, schemas, CMS/OAuth, CI/Cloudflare,
+  dependency or architecture changes. npm audit retains nine existing
+  findings (seven high, two moderate), without unrelated remediation.
+  Screenshots/report: ignored outputs/events-art; QA helpers: work/.
+  Fine mosaic details are smaller on mobile, while the whole scene remains
+  recognizable. Existing section/card spacing stays intact. Other browser
+  engines have not been checked. Publication authorised by the owner after
+  desktop/390/320 visual review of commit 52cd50a. Release checks repeated
+  against freshly fetched main 8f2a7c8: build, lint, TypeScript and all four
+  existing main-project unit tests pass. Existing OAuth Worker tests also
+  pass without Worker changes. Diff remains only /podii/, the two approved
+  WebP assets and STATUS.md; all other 26 HTML files and existing assets
+  remain byte-identical. No approved design, event content/dates/photos/order,
+  dependencies or architecture changes. Production baseline records 26
+  unrelated routes and the three events at 1600/390/320, including photo hashes.
+  Publication follows required PR CI, strict up-to-date status checks,
+  admin-enforced main protection and resolved conversations, with zero
+  required reviewer approvals, then automatic Cloudflare Pages deployment.
+
 - 2026-10-11: owner-approved education watercolor design on
   codex/education-watercolor-experiment, created from freshly fetched main
   c4733a5. Published About, recovery, stories and cinema designs are already

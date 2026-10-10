@@ -1,5 +1,47 @@
 # DONE
 
+- 2026-10-10: local cinema watercolor experiment on
+  codex/films-watercolor-experiment, created from freshly fetched main b447055.
+  Published About (PR #26/a5abf31), recovery (PR #27/d038749) and stories
+  (PR #28/b447055) changes are present in main and remain unchanged.
+  Actual route /kinoterapiia/ and file src/pages/kinoterapiia/index.astro;
+  existing title, description, film card, order, links and filter retained.
+  Supplied filmstrip illustration decorates the existing PageIntro through
+  route-only CSS. Desktop copy sits left of the reel and film frames; mobile
+  copy precedes a wider crop preserving the reel and several frames at 390/320.
+  Local masks blend the artwork into the milk background. Shared components,
+  typography, navigation, HTML content, SEO, scripts and ARIA remain unchanged.
+  Existing Sharp WebP quality 82/effort 6 converts the 2,696,800-byte 1983x793
+  PNG to films-screen-stories.webp (1600x640, 210,514 bytes) and
+  films-screen-stories-mobile.webp (780x429, 109,588 bytes). Mobile crop starts
+  at x=540 and retains the complete source height. Source is not copied into
+  the site; optimized assets contain no EXIF/XMP/ICC metadata. Only the selected
+  variant loads. Empty CSS pseudo-element content excludes decoration from
+  screen readers and pointer input; no dependency, JS or animation added.
+  PASS: build, lint, TypeScript and all four existing unit tests; before/after
+  Edge/Chromium QA at 1600/390/320 for content/markup/type/SEO/scripts/images/
+  Header/Footer/ARIA, card links and keyboard focus. No listing console/CSP
+  errors or horizontal overflow. Additional 900/901/1024 checks pass; minimum
+  measured hero-copy contrast 7.42:1 at requested widths, 7.36:1 across all six.
+  Only cinema index HTML changes in the build; all other 26 HTML files and
+  existing assets are byte-identical to main. New page-only CSS: 966 bytes
+  (459 gzip). No content, CMS/OAuth, CI/Cloudflare or architecture changes.
+  All four Donbas Syndrome videos actually start inside the existing
+  youtube-nocookie.com iframes: correct video ID, paused=false, readyState=4,
+  no media error or advertisement, and time advances by more than two seconds.
+  Detail HTML is byte-identical; before/after iframe attributes, watch links,
+  CSP and viewport fit pass at 1600/390/320. Video IDs, URLs, player logic,
+  film schema/content, CMS and security headers are untouched. Playback QA
+  records unchanged iframe allow/allowfullscreen and Windows GPU warnings;
+  the fourth video's YouTube script reports a blocked compute-pressure
+  Permissions Policy feature. Playback succeeds; this is not a CSP failure.
+  Full-duration playback and other browser engines have not been checked.
+  npm audit retains nine existing findings (seven high, two moderate), without
+  unrelated remediation. Screenshots and detailed report: ignored
+  outputs/films-art; local QA helpers: work/. Desktop hero is taller than the
+  previous plain introduction; mobile retains the primary reel/filmstrip scene.
+  Local commit only; no PR, push, merge or deployment. Awaiting visual approval.
+
 - 2026-10-10: owner-approved stories watercolor design on
   codex/stories-watercolor-experiment, created from current main d038749.
   Both approved About (PR #26/a5abf31) and recovery (PR #27/d038749)

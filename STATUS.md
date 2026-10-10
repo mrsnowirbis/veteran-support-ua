@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-11: local education watercolor experiment on
+- 2026-10-11: owner-approved education watercolor design on
   codex/education-watercolor-experiment, created from freshly fetched main
   c4733a5. Published About, recovery, stories and cinema designs are already
   present in main and remain unchanged. Previous cinema post-release local
@@ -35,8 +35,17 @@
   unrelated remediation. Screenshots/report: ignored outputs/education-art;
   QA helpers: work/. Desktop hero is taller and its long title wraps to two
   lines; mobile omits unused left paper, retaining the principal scene.
-  Other browser engines have not been checked. Local commit only; no PR,
-  push, merge or publication. Awaiting owner visual approval.
+  Other browser engines have not been checked. Publication authorised by
+  the owner after desktop/390/320 visual review. Release checks repeated
+  against freshly fetched main c4733a5: build, lint, TypeScript and all four
+  existing unit tests pass. Diff remains only /osvita/, two approved WebP
+  assets and STATUS.md; all other 26 HTML files and existing assets remain
+  byte-identical. No approved design, content, category sizes/spacing,
+  dependency or architecture changes. Production baseline includes 26
+  unrelated routes and education category geometry at 1600/390/320.
+  Publication follows required PR CI, strict up-to-date status checks,
+  admin-enforced main protection and resolved conversations, with zero
+  required reviewer approvals, then automatic Cloudflare Pages deployment.
 
 - 2026-10-10: owner-approved cinema watercolor design on
   codex/films-watercolor-experiment, created from freshly fetched main b447055.

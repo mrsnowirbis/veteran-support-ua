@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-11: local events watercolor experiment on
+- 2026-10-11: owner-approved events watercolor design on
   codex/events-watercolor-experiment, created from freshly fetched main
   8f2a7c8. All five earlier artistic designs, including published education
   PR #30, are present in main and remain unchanged. Actual route /podii/ and
@@ -36,8 +36,18 @@
   Screenshots/report: ignored outputs/events-art; QA helpers: work/.
   Fine mosaic details are smaller on mobile, while the whole scene remains
   recognizable. Existing section/card spacing stays intact. Other browser
-  engines have not been checked. Local commit only; no PR, push, merge or
-  publication. Awaiting owner visual approval.
+  engines have not been checked. Publication authorised by the owner after
+  desktop/390/320 visual review of commit 52cd50a. Release checks repeated
+  against freshly fetched main 8f2a7c8: build, lint, TypeScript and all four
+  existing main-project unit tests pass. Existing OAuth Worker tests also
+  pass without Worker changes. Diff remains only /podii/, the two approved
+  WebP assets and STATUS.md; all other 26 HTML files and existing assets
+  remain byte-identical. No approved design, event content/dates/photos/order,
+  dependencies or architecture changes. Production baseline records 26
+  unrelated routes and the three events at 1600/390/320, including photo hashes.
+  Publication follows required PR CI, strict up-to-date status checks,
+  admin-enforced main protection and resolved conversations, with zero
+  required reviewer approvals, then automatic Cloudflare Pages deployment.
 
 - 2026-10-11: owner-approved education watercolor design on
   codex/education-watercolor-experiment, created from freshly fetched main

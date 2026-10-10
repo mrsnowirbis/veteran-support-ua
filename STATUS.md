@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-10: local cinema watercolor experiment on
+- 2026-10-10: owner-approved cinema watercolor design on
   codex/films-watercolor-experiment, created from freshly fetched main b447055.
   Published About (PR #26/a5abf31), recovery (PR #27/d038749) and stories
   (PR #28/b447055) changes are present in main and remain unchanged.
@@ -40,7 +40,15 @@
   unrelated remediation. Screenshots and detailed report: ignored
   outputs/films-art; local QA helpers: work/. Desktop hero is taller than the
   previous plain introduction; mobile retains the primary reel/filmstrip scene.
-  Local commit only; no PR, push, merge or deployment. Awaiting visual approval.
+  Publication authorised by the owner after desktop/390/320 visual review.
+  Release checks repeated on 2026-10-11 against freshly fetched main b447055:
+  build, lint, TypeScript and all four existing unit tests pass. Diff remains
+  only /kinoterapiia/, the two approved WebP images and STATUS.md; all other
+  26 generated HTML files and existing assets remain byte-identical to main.
+  Required PR CI uses strict, up-to-date checks; main protection applies to
+  admins and requires resolved conversations, with zero required reviewer
+  approvals. Publication follows these existing rules and automatic Pages
+  deployment. No approved design, content, player or security header changes.
 
 - 2026-10-10: owner-approved stories watercolor design on
   codex/stories-watercolor-experiment, created from current main d038749.

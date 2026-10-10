@@ -1,5 +1,43 @@
 # DONE
 
+- 2026-10-11: local education watercolor experiment on
+  codex/education-watercolor-experiment, created from freshly fetched main
+  c4733a5. Published About, recovery, stories and cinema designs are already
+  present in main and remain unchanged. Previous cinema post-release local
+  documentation remains saved on its own branch, without cherry-picking.
+  Actual route /osvita/ and file src/pages/osvita/index.astro. Existing
+  «Профорієнтація та освіта» title, description, seven categories and links
+  retained; the catalog currently has no cards, and no material was added.
+  Owner-supplied «Нові горизонти» illustration decorates the existing PageIntro
+  through route-only CSS following the published internal pages' approach.
+  Desktop HTML copy sits left of the compass, book and city; mobile copy
+  precedes the artwork. Local masks blend it into the existing milk background.
+  Shared components, typography, navigation, content, scripts, SEO and ARIA
+  remain unchanged; no dependencies, JS, animations or external services added.
+  Existing Sharp WebP quality 82/effort 6 converts the 2,638,471-byte 1983x793
+  PNG to education-new-horizons.webp (1600x640, 188,718 bytes) and
+  education-new-horizons-mobile.webp (780x454, 105,416 bytes). Mobile crop
+  starts at x=620 and retains the source height. Compass, open book, road and
+  city remain recognizable at 390/320. Artwork band heights are 227/186px;
+  source is not copied into the site, optimized assets have no EXIF/XMP/ICC,
+  and only the appropriate WebP loads. Empty non-interactive pseudo-element
+  content leaves the accessibility tree intact.
+  PASS: build, lint, TypeScript and all four existing unit tests; before/after
+  Edge/Chromium QA at 1600/390/320 for content/markup/type/SEO/scripts/images/
+  Header/Footer/ARIA, seven category targets and keyboard activation/focus.
+  No horizontal overflow or console/CSP errors. Additional 900/901/1024 checks
+  pass; minimum measured hero-copy contrast 7.42:1 across all six widths.
+  Only education index HTML changes in the build; all other 26 HTML files and
+  every pre-existing asset are byte-identical to main. New page-only CSS:
+  970 bytes (460 gzip). No CMS/education collection, content schema, OAuth,
+  CI, Cloudflare configuration, dependencies or architecture changes.
+  npm audit retains nine existing findings (seven high, two moderate), without
+  unrelated remediation. Screenshots/report: ignored outputs/education-art;
+  QA helpers: work/. Desktop hero is taller and its long title wraps to two
+  lines; mobile omits unused left paper, retaining the principal scene.
+  Other browser engines have not been checked. Local commit only; no PR,
+  push, merge or publication. Awaiting owner visual approval.
+
 - 2026-10-10: owner-approved cinema watercolor design on
   codex/films-watercolor-experiment, created from freshly fetched main b447055.
   Published About (PR #26/a5abf31), recovery (PR #27/d038749) and stories

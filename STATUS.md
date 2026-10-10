@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-11: local volunteer watercolor experiment on
+- 2026-10-11: owner-approved volunteer watercolor design on
   codex/volunteer-watercolor-experiment, created from freshly fetched main
   8aec9dd. All six published artistic pages are present and remain unchanged.
   Previous events post-release documentation is preserved on its own branch.
@@ -35,7 +35,17 @@
   npm audit retains nine existing findings (seven high, two moderate), with
   no unrelated remediation. Screenshots and reports: ignored
   outputs/volunteer-art; QA helpers: work/. Other browser engines are untested.
-  Local commit only; no push, PR, merge or publication. Awaiting visual approval.
+  Publication authorised after owner visual approval of commit 0c9849c at
+  desktop/390/320. Release checks repeated against freshly fetched main
+  8aec9dd: build, lint, TypeScript and all nine existing unit tests pass.
+  Diff remains only volonterstvo.astro, the two approved WebP and STATUS.md;
+  all other 26 HTML files and existing assets remain byte-identical.
+  Production baseline records 26 unrelated routes and the volunteer page at
+  1600/390/320, including the preliminary-content notice, block order,
+  typography, links, ARIA and reading-content geometry. No forms are added.
+  Publication follows required PR CI, strict up-to-date status checks,
+  admin-enforced main protection and resolved conversations, with zero
+  required reviewer approvals, then automatic Cloudflare Pages deployment.
 
 - 2026-10-11: owner-approved events watercolor design on
   codex/events-watercolor-experiment, created from freshly fetched main

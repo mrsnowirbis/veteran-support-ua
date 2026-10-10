@@ -7,3 +7,60 @@ import ListingPage from '../../components/ListingPage.astro'
   title="Шлях відновлення"
   description="Простір для особистих історій — з повагою до досвіду, приватності та власного темпу."
 />
+
+<style is:global>
+  /* This stylesheet belongs only to this route; ListingPage stays unchanged. */
+  main > .page-intro {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(380px, 40vw, 720px);
+    background: var(--background-color);
+  }
+
+  main > .page-intro h1 {
+    max-width: min(42%, 32rem);
+  }
+
+  main > .page-intro .lead {
+    max-width: min(36%, 28rem);
+  }
+
+  main > .page-intro::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    display: block;
+    background-image: url('/images/stories-life-paths.webp');
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: contain;
+    pointer-events: none;
+    content: '';
+    mask-image: linear-gradient(90deg, transparent 36%, black 56%), linear-gradient(black 90%, transparent);
+    mask-composite: intersect;
+  }
+
+  @media (max-width: 900px) {
+    main > .page-intro {
+      min-height: 0;
+      padding-block-end: 0;
+    }
+
+    main > .page-intro h1 {
+      max-width: 25ch;
+    }
+
+    main > .page-intro .lead {
+      max-width: 57ch;
+    }
+
+    main > .page-intro::after {
+      position: relative;
+      inset: auto;
+      margin-block-start: 24px;
+      aspect-ratio: 780 / 498;
+      background-image: url('/images/stories-life-paths-mobile.webp');
+      mask-image: linear-gradient(transparent, black 10%, black 94%, transparent);
+    }
+  }
+</style>

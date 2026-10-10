@@ -1,5 +1,42 @@
 # DONE
 
+- 2026-10-10: owner-approved stories watercolor design on
+  codex/stories-watercolor-experiment, created from current main d038749.
+  Both approved About (PR #26/a5abf31) and recovery (PR #27/d038749)
+  publications are present in main and remain unchanged.
+  Actual route /istorii/ and file src/pages/istorii/index.astro; existing
+  «Шлях відновлення» title, description, story cards, order and links retained.
+  Supplied «У кожного своя історія» book illustration decorates PageIntro
+  through route-only CSS following the published pages' composition.
+  Desktop HTML copy sits left of the book; mobile copy precedes the artwork.
+  Local masks blend the illustration into the existing milk background.
+  Shared components, type, colors, navigation, scripts and SEO are unchanged.
+  Existing Sharp WebP quality 82/effort 6 converts the 2,624,657-byte 1983x793
+  PNG to stories-life-paths.webp (1600x640, 177,514 bytes) and the wider
+  right-side crop stories-life-paths-mobile.webp (780x498, 117,440 bytes).
+  The crop starts at x=740, retains the complete image height and preserves
+  the open book and three diverging paths at both 390 and 320px.
+  Originals are not copied into the site; optimized assets have no EXIF/XMP/ICC.
+  Only the selected WebP loads. Empty, non-interactive CSS pseudo-element
+  content leaves the accessibility tree intact; no JS/dependencies added.
+  PASS: build, lint, TypeScript, four existing unit tests; before/after
+  Edge/Chromium QA at 1600/390/320 for content/markup/card links/type/SEO/scripts/
+  images/Header/Footer/ARIA, keyboard focus, no overflow or console/CSP errors.
+  Additional 900/901/1024 checks pass; minimum measured hero-copy contrast 7.29:1.
+  Only stories index HTML changes in the build; all other 26 HTML files and
+  existing assets are byte-identical to main. New page-only CSS: 920 bytes
+  (441 gzip). No content, CMS/OAuth, CI/Cloudflare or architecture changes.
+  npm audit retains nine existing findings (seven high, two moderate),
+  without unrelated remediation. Screenshots/report: ignored outputs/stories-art;
+  QA helpers in work/. Publication authorised after desktop/390/320 review.
+  Release checks repeated after synchronising with current main d038749:
+  build, lint, TypeScript and four existing unit tests pass. Diff is limited
+  to /istorii/, the two approved WebP images and STATUS.md; all other 26 HTML
+  files and existing assets remain byte-identical. Publication follows
+  required PR CI, existing main protection and automatic Pages deployment.
+  No approved design, content, dependency or architecture changes.
+  Other browser engines have not been checked.
+
 - 2026-10-10: owner-approved recovery watercolor design on
   codex/recovery-watercolor-experiment, created from current main a5abf31.
   Actual route /vidnovlennia/ and file src/pages/vidnovlennia/index.astro.

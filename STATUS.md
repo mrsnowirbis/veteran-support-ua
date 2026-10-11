@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-11: local personal-data watercolor experiment on
+- 2026-10-11: owner-approved personal-data watercolor design on
   codex/personal-data-watercolor-experiment, created from freshly fetched
   main 861bee1. All twelve preceding artistic pages are published and
   unchanged; privacy post-release documentation remains on its own branch.
@@ -38,8 +38,17 @@
   sections, global styles, CMS/OAuth, Cloudflare, security and dependencies
   untouched. No unrelated audit or refactoring performed.
   Evidence and before/after screenshots: outputs/personal-data-art;
-  ignored QA helpers: work/. Other browser engines untested. Local commit
-  only; no push, PR, merge or deployment. Awaiting visual approval. STOP.
+  ignored QA helpers: work/. Other browser engines untested. Owner approved
+  289a3dc for publication. Exact source and image comparison confirms no
+  changes to approved design, legal copy, draft warning or links. Fresh main
+  remains 861bee1; clean branch, no conflicts or unrelated changes.
+  Release build, lint, TypeScript and all nine unit tests repeat PASS;
+  all other 26 HTML files and existing resources remain byte-identical.
+  Production baseline saved at 1600/390/320 and for 26 other routes:
+  outputs/personal-data-release. Publication requires mandatory PR CI success
+  on the latest head and strict protected main. Admins enforcement and
+  conversation resolution retained; required reviewer count zero.
+  No protection bypass or force push.
 
 - 2026-10-11: owner-approved privacy watercolor design on
   codex/privacy-watercolor-experiment, created from freshly fetched main

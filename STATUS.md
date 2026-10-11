@@ -1,5 +1,56 @@
 # DONE
 
+- 2026-10-11: owner-approved privacy watercolor design on
+  codex/privacy-watercolor-experiment, created from freshly fetched main
+  2f0bc71. All eleven preceding artistic pages are published and unchanged;
+  statute post-release documentation is preserved on its own branch.
+  Actual route /privacy/; source src/pages/privacy.astro. Existing PageIntro
+  title, eyebrow, Home link, legal-draft warning and three sections retained.
+  Only owner-requested wording changes: «Перед production потрібна юридична
+  перевірка» becomes «Перед публікацією потрібна юридична перевірка» in
+  introduction and metadata; «Це placeholder» becomes «Це тимчасовий текст».
+  All other copy and legal assertions remain verbatim. No legal facts, data
+  collection claims, contacts, retention periods, services or forms added.
+  Supplied «Сад приватності» illustration is used without generation or
+  repainting: HTML copy left/artwork right on desktop, artwork below copy on
+  mobile, local watercolor masks blending into milk paper. Desktop hero
+  height follows existing copy, with no artificial min-height or spacer.
+  Existing type, colors, navigation, reading-column dimensions and section
+  order retained. Gate, garden, both lanterns and cat remain visible at
+  390/320; secondary left landscape is cropped, cat/books become small.
+  Existing Sharp quality 82/effort 6 converts supplied PNG (1983x793,
+  2,953,266 bytes) to privacy-garden.webp (1600x640, 266,130 bytes) and
+  privacy-garden-mobile.webp (780x498, 163,366 bytes). Mobile crop:
+  x=740, y=0, 1243x793, retaining the full original height. Original PNG
+  is not copied into the site. EXIF/XMP/ICC, including EXIF GPS, absent.
+  Exactly one suitable WebP loads; empty alt, aria-hidden and pointer-events
+  none preserve the screen-reader tree and keyboard targets. No added JS.
+  PASS: build, lint, TypeScript and all nine existing unit tests. Before/after
+  Edge/Chromium QA at 1600/390/320 verifies exact copy, links, fonts, SEO,
+  scripts, Header/Footer, ARIA and unchanged relative body geometry. Real
+  keyboard focus and Enter Home-link navigation PASS (HTTP 200). No forms,
+  unexpected external requests, console/CSP errors, horizontal overflow or
+  mobile text overlap. Contrast and overflow also PASS at 900/901/1024;
+  minimum text contrast 7.36:1, desktop title 10.37:1, introduction 7.42:1.
+  Only privacy/index.html changes in the build; all other 26 HTML files and
+  all pre-existing assets remain byte-identical to main, explicitly including
+  personal-data and statute pages. Added local CSS: 1,163 bytes (421 gzip).
+  CMS/schema, OAuth, Cloudflare/security/CSP, dependencies, homepage and
+  other sections untouched. npm audit retains nine existing findings (seven
+  high, two moderate); no unrelated fixes or dependency updates. Evidence
+  and before/after screenshots: outputs/privacy-art; QA helpers: work/.
+  Other browser engines untested. Owner approved 1d2505f for publication
+  with the two wording corrections. Exact source comparison confirms no
+  changes to approved CSS/composition or any other source text; WebP files
+  unchanged. Fresh main remains 2f0bc71; no conflicts or unrelated changes.
+  Release build, lint, TypeScript and all nine unit tests repeat PASS.
+  Local wording/visual/keyboard checks PASS at 1600/390/320; contrast and
+  overflow checks also PASS at 900/901/1024. Production baseline saved for
+  26 other routes and privacy before release: outputs/privacy-release.
+  Publication requires PR CI success on the latest head and strict protected
+  main; admins enforced, conversation resolution retained, required reviewer
+  count zero. No protection bypass or force push.
+
 - 2026-10-11: owner-approved statute watercolor design on
   codex/statut-watercolor-experiment, created from freshly fetched main
   3d22d56. All ten previously published artistic pages remain unchanged.

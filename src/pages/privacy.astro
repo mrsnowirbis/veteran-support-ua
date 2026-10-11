@@ -4,7 +4,7 @@ import PageIntro from '../components/PageIntro.astro'
 const sections = [
   [
     'Статус документа',
-    'Це placeholder, а не затверджена політика конфіденційності. Власника сайту, контакти відповідальної особи та застосовні правила ще потрібно визначити.',
+    'Це тимчасовий текст, а не затверджена політика конфіденційності. Власника сайту, контакти відповідальної особи та застосовні правила ще потрібно визначити.',
   ],
   [
     'Що працює зараз',
@@ -19,11 +19,20 @@ const sections = [
 
 <DefaultLayout
   title="Політика конфіденційності"
-  description="Чернетка структури документа. Перед production потрібна юридична перевірка."
-  ><PageIntro
+  description="Чернетка структури документа. Перед публікацією потрібна юридична перевірка."
+  ><div class="privacy-hero"><PageIntro
     title="Політика конфіденційності"
-    description="Чернетка структури документа. Перед production потрібна юридична перевірка."
-  /><div class="shell section reading">
+    description="Чернетка структури документа. Перед публікацією потрібна юридична перевірка."
+  /><picture class="privacy-art">
+    <source
+      media="(max-width: 900px)"
+      srcset="/images/privacy-garden-mobile.webp"
+      type="image/webp"
+      width="780"
+      height="498"
+    />
+    <img src="/images/privacy-garden.webp" width="1600" height="640" alt="" aria-hidden="true" decoding="async" />
+  </picture></div><div class="shell section reading">
     <p class="notice">Юридична чернетка. Перед публікацією потрібні перевірка й погодження.</p>{
       sections.map(([heading, text]) => (
         <section class="text-section">
@@ -36,3 +45,65 @@ const sections = [
     }
   </div></DefaultLayout
 >
+
+<style>
+  .privacy-hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--background-color);
+  }
+
+  .privacy-hero :global(.page-intro) {
+    background: transparent;
+  }
+
+  .privacy-hero :global(.page-intro h1) {
+    max-width: min(46%, 38rem);
+  }
+
+  .privacy-hero :global(.page-intro .lead) {
+    max-width: min(36%, 28rem);
+  }
+
+  .privacy-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent 44%, black 54%), linear-gradient(transparent, black 12%, black 88%, transparent);
+    mask-composite: intersect;
+  }
+
+  .privacy-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+  }
+
+  @media (max-width: 900px) {
+    .privacy-hero :global(.page-intro) {
+      padding-block-end: 24px;
+    }
+
+    .privacy-hero :global(.page-intro h1) {
+      max-width: 25ch;
+    }
+
+    .privacy-hero :global(.page-intro .lead) {
+      max-width: 57ch;
+    }
+
+    .privacy-art {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 780 / 498;
+      mask-image: linear-gradient(transparent, black 10%, black 94%, transparent);
+    }
+
+    .privacy-art img {
+      height: auto;
+    }
+  }
+</style>

@@ -1,5 +1,46 @@
 # DONE
 
+- 2026-10-11: local get-help watercolor experiment on
+  codex/get-help-watercolor-experiment, created from freshly fetched main
+  76fa251. All eight preceding artistic pages are published and unchanged.
+  Previous help post-release documentation remains on its own branch.
+  Actual route /otrymaty-dopomohu/; source src/pages/otrymaty-dopomohu.astro.
+  Existing title, description, sections, notices, links and complete disabled
+  application form retained. Supplied «Тёплая встреча на закате» illustration
+  follows the published local hero approach: HTML copy left/artwork right on
+  desktop, copy above artwork on mobile, watercolor edges blending into milk
+  paper. No generation, alternative artwork, new symbols or edits to people.
+  Hero is 576px at 1600, capped at 640px. Mobile artwork is 273/224px at
+  390/320. Backpack person and all four welcoming volunteers remain visible
+  together, along with the illuminated doorway, house and dog. Secondary
+  left-hand landscape is cropped; fine details become smaller on mobile.
+  Existing Sharp WebP quality 82/effort 6 converts the 2,810,186-byte 1983x793
+  PNG to get-help-warm-welcome.webp (1600x640, 230,352 bytes) and
+  get-help-warm-welcome-mobile.webp (780x546, 160,828 bytes). Mobile source
+  crop: x=850, y=0, 1133x793, retaining the full source height. Original is
+  not copied into the site. EXIF/XMP/ICC metadata, including EXIF GPS, absent.
+  Exactly one appropriate WebP loads. Empty alt, aria-hidden and
+  pointer-events none preserve the screen-reader tree and keyboard targets.
+  PASS: build, lint, TypeScript, four site unit tests and five OAuth Worker
+  tests. Before/after Edge/Chromium QA at 1600/390/320 verifies unchanged
+  text, semantic content, typography, SEO, scripts, Header/Footer, links,
+  content geometry, ARIA and form markup. All eight form controls remain
+  disabled and cannot receive focus. Form has no action/method attributes;
+  no submission requests occur. Disabled-form warning and unavailable
+  submit button remain unchanged. No backend, registration or data handling
+  is added. Actual Tab focus and Enter navigation to both existing policy
+  pages pass at all three widths (HTTP 200, correct destination/title).
+  No console/CSP errors, external requests, horizontal overflow or mobile
+  text overlap. Additional 900/901/1024 checks pass; minimum hero-copy
+  contrast 7.42:1. Only get-help index HTML changes in the build; all other
+  26 HTML files and all existing assets are byte-identical to main. New local
+  CSS: 1,265 bytes (454 gzip). No other page, CMS/schema, OAuth, CI/Cloudflare,
+  dependency, architecture or security-model changes; no new JS/services.
+  npm audit retains nine existing findings (seven high, two moderate),
+  without unrelated fixes. Screenshots/reports: ignored outputs/get-help-art;
+  QA helpers: work/. Other browser engines are untested. Local experiment
+  only: no push, PR, merge or deployment. Awaiting owner visual approval.
+
 - 2026-10-11: owner-approved help watercolor design on
   codex/help-watercolor-experiment, created from freshly fetched main 7a87bb5.
   All seven previous artistic designs are published and remain unchanged.

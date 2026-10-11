@@ -1,5 +1,45 @@
 # DONE
 
+- 2026-10-11: LOCAL watercolor frame experiment on
+  codex/watercolor-frame-experiment, created from freshly fetched main
+  e38bc532 (all thirteen published page illustrations present). No PR,
+  push, merge or deployment; awaiting owner visual approval.
+  Shared DefaultLayout imports watercolor-frame.css and adds two empty,
+  aria-hidden, pointer-inert edge rails. Header/Footer markup, all page
+  files, text, reading widths, hero artwork, links, forms and security
+  remain unchanged. Body follows the complete document height while
+  retaining the short-page footer position. Natural blue/gold washes
+  repeat along long-page margins; trees/flowers appear only at the bottom.
+  Header background pseudo-elements sit below navigation and the skip
+  link. No fixed background attachment, animations or site JavaScript.
+  Clean decorative crops from supplied 1536x1024 mockup (2,081,513 bytes):
+  left x=0..227 and right x=1386..1535 only. No text, controls, logo or page
+  artwork included. Pale separator pixels removed; milk paper becomes
+  transparent; inner edges and corner tops dissolve softly. Existing
+  Sharp creates two shared WebP atlases: watercolor-frame-washes.webp,
+  304x360, 68,148 bytes; watercolor-frame-corners.webp, 304x309,
+  63,854 bytes. Total 132,002 bytes; EXIF/XMP/ICC/GPS absent. Original
+  mockup is not shipped. Only two image requests on desktop; none at
+  768px and below. At 1600px washes occupy 64px and corner art 136px;
+  laptop margins are just 8px and subdued. Frame is deliberately narrower
+  than the reference to preserve existing navigation/content widths.
+  PASS: build, lint, TypeScript, all 9 existing unit tests, diff whitespace.
+  Edge/Chromium before/after checks on home, personal-data, recovery and
+  the 8,981px creative-workshop article at 1600/390/320 plus
+  1024/1366/1440/1920: exact text, typography, hero resources, Header/Footer
+  structure, links, block geometry and document heights; real keyboard
+  skip/focus/navigation; no overlap, overflow, console/CSP/HTTP errors.
+  Contrast minimum 5.95:1 for ordinary text and 3.29:1 for large text.
+  Short 404 footer checks PASS at 1600/390/320. Mobile personal-data
+  screenshots are byte-identical before/after. All 26 public HTML files
+  differ only by the shared stylesheet reference and decorative rails;
+  all 73 other build resources are byte-identical, including CMS files,
+  headers, scripts and existing images. /admin/ boots the existing CMS,
+  with no frame, shared public styles or decorative requests. Dependencies,
+  OAuth and configuration untouched. Local comparison images, long-page
+  start/end, mobile screenshots and full verification notes:
+  outputs/watercolor-frame/README.md (ignored).
+
 - 2026-10-11: owner-approved personal-data watercolor design on
   codex/personal-data-watercolor-experiment, created from freshly fetched
   main 861bee1. All twelve preceding artistic pages are published and

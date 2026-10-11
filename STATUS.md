@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-11: local statute watercolor experiment on
+- 2026-10-11: owner-approved statute watercolor design on
   codex/statut-watercolor-experiment, created from freshly fetched main
   3d22d56. All ten previously published artistic pages remain unchanged.
   Contacts post-release documentation stays preserved on its own branch.
@@ -37,8 +37,15 @@
   architecture changes; no new JS/services/components. npm audit retains
   nine existing findings (seven high, two moderate), without unrelated fixes.
   Evidence/screenshots: ignored outputs/statut-art; QA helpers: work/. Other
-  browser engines are untested. Local experiment only: no push, PR, merge
-  or deployment. Awaiting owner visual approval. STOP.
+  browser engines are untested. Owner approved local commit 222de1d for
+  publication. Fresh main remains 3d22d56; branch is clean and conflict-free.
+  Release build, lint, TypeScript and all nine unit tests repeat PASS; only
+  statute HTML changes, with 26 other HTML files and all existing assets
+  byte-identical to main. Production baseline and keyboard/notice checks
+  saved at 1600/390/320 before publication: outputs/statut-release.
+  Publication must pass mandatory PR CI on the latest head and existing
+  strict main protection, with admins enforced and conversations resolved.
+  Required reviewer count is zero; no protection bypass or force push.
 
 - 2026-10-11: owner-approved contacts watercolor design on
   codex/contacts-watercolor-experiment, created from freshly fetched main

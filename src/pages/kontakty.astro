@@ -8,8 +8,20 @@ const sections = [
 ]
 ---
 
-<DefaultLayout title="Контакти" description="Залишаймося на зв’язку — перевірені контакти з’являться тут."
-  ><PageIntro title="Контакти" description="Залишаймося на зв’язку — перевірені контакти з’являться тут." /><div
+<DefaultLayout title="Контакти" description="Залишаймося на зв’язку — перевірені контакти з’являться тут.">
+  <div class="contacts-hero">
+    <PageIntro title="Контакти" description="Залишаймося на зв’язку — перевірені контакти з’являться тут." />
+    <picture class="contacts-art">
+      <source
+        media="(max-width: 900px)"
+        srcset="/images/contacts-connection-together-mobile.webp"
+        type="image/webp"
+        width="780"
+        height="441"
+      />
+      <img src="/images/contacts-connection-together.webp" width="1600" height="640" alt="" aria-hidden="true" decoding="async" />
+    </picture>
+  </div><div
     class="shell section reading"
   >
     <p class="notice">Попередній зміст: тексти та фактичні відомості ще потребують погодження командою.</p>{
@@ -24,3 +36,70 @@ const sections = [
     }
   </div></DefaultLayout
 >
+
+<style>
+  .contacts-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(380px, 36vw, 640px);
+    background: var(--background-color);
+  }
+
+  .contacts-hero :global(.page-intro) {
+    background: transparent;
+  }
+
+  .contacts-hero :global(.page-intro h1) {
+    max-width: min(42%, 32rem);
+  }
+
+  .contacts-hero :global(.page-intro .lead) {
+    max-width: min(36%, 28rem);
+  }
+
+  .contacts-art {
+    position: absolute;
+    z-index: -1;
+    inset: 7% 0;
+    display: block;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent 36%, black 48%), linear-gradient(transparent, black 12%, black 88%, transparent);
+    mask-composite: intersect;
+  }
+
+  .contacts-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+  }
+
+  @media (max-width: 900px) {
+    .contacts-hero {
+      min-height: 0;
+    }
+
+    .contacts-hero :global(.page-intro) {
+      padding-block-end: 24px;
+    }
+
+    .contacts-hero :global(.page-intro h1) {
+      max-width: 25ch;
+    }
+
+    .contacts-hero :global(.page-intro .lead) {
+      max-width: 57ch;
+    }
+
+    .contacts-art {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 780 / 441;
+      mask-image: linear-gradient(transparent, black 10%, black 94%, transparent);
+    }
+
+    .contacts-art img {
+      height: auto;
+    }
+  }
+</style>

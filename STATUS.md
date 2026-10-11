@@ -1,5 +1,50 @@
 # DONE
 
+- 2026-10-11: owner-approved contacts watercolor design on
+  codex/contacts-watercolor-experiment, created from freshly fetched main
+  bc3b518. All nine preceding artistic pages are published and unchanged.
+  Previous get-help post-release documentation is preserved on its own branch.
+  Actual route /kontakty/; source src/pages/kontakty.astro. Existing title,
+  description, three contact-placeholder sections, preliminary-content notice
+  and links retained. Supplied «Связь, которая объединяет» illustration follows
+  the published local hero approach: HTML copy left/artwork right on desktop,
+  copy above artwork on mobile, watercolor edges blending into milk paper.
+  No generation, replacement image, added contact details, names or forms.
+  Hero is 576px at 1600, capped at 640px; mobile artwork is about 221/181px
+  at 390/320. Telegraph, letter, illuminated house and bridge remain visible,
+  along with the people on the bridge. Fine details become smaller on mobile.
+  Existing Sharp WebP quality 82/effort 6 converts the 2,672,854-byte 1983x793
+  PNG to contacts-connection-together.webp (1600x640, 212,848 bytes) and
+  contacts-connection-together-mobile.webp (780x441, 116,912 bytes). Mobile
+  source crop: x=580, y=0, 1403x793; only the mostly empty left area is removed.
+  Original is not copied into the site. EXIF/XMP/ICC metadata, including EXIF
+  GPS, absent. Exactly one suitable WebP loads. Empty alt, aria-hidden and
+  pointer-events none preserve the screen-reader tree and keyboard targets.
+  PASS: build, lint, TypeScript, four site unit tests and five OAuth Worker
+  tests. Before/after Edge/Chromium QA at 1600/390/320 verifies preserved
+  text, headings, typography, SEO, scripts, Header/Footer, links, content
+  geometry and ARIA. No forms are present. Actual keyboard focus and Enter
+  navigation via the existing home link pass at all three widths (HTTP 200).
+  No console/CSP errors, external requests on contacts, horizontal overflow
+  or mobile text overlap. Additional 900/901/1024 checks pass; minimum hero
+  copy contrast 7.42:1. Only contacts index HTML changes in the build; all
+  other 26 HTML files and all existing assets are byte-identical to main.
+  New route-local CSS: 1,265 bytes (453 gzip). No other page, CMS/schema,
+  OAuth, CI/Cloudflare, dependency, architecture or security-model changes;
+  no new JS/services. npm audit retains nine existing findings (seven high,
+  two moderate), without unrelated fixes. Screenshots/reports: ignored
+  outputs/contacts-art; QA helpers: work/. Other browser engines are untested.
+  Owner approved commit 2735a5b for publication after desktop/390/320 review.
+  Release checks repeated against freshly fetched main bc3b518: build,
+  lint, TypeScript and all nine existing unit tests pass. Scope remains only
+  kontakty.astro, two approved WebP and STATUS.md; 26 other HTML files and
+  all existing assets remain byte-identical. Production baseline saved for
+  26 unrelated routes and contacts at 1600/390/320, preserving preliminary
+  copy, notice, section order and links. Publication follows mandatory PR CI,
+  strict up-to-date checks, admin-enforced main protection and resolved
+  conversations, with zero required reviewer approvals, then automatic
+  Cloudflare Pages deployment. Conflicts or failing CI require stopping.
+
 - 2026-10-11: owner-approved get-help watercolor design on
   codex/get-help-watercolor-experiment, created from freshly fetched main
   76fa251. All eight preceding artistic pages are published and unchanged.

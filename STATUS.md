@@ -1,5 +1,45 @@
 # DONE
 
+- 2026-10-11: local statute watercolor experiment on
+  codex/statut-watercolor-experiment, created from freshly fetched main
+  3d22d56. All ten previously published artistic pages remain unchanged.
+  Contacts post-release documentation stays preserved on its own branch.
+  Actual route /statut/; source src/pages/statut.astro. The original page
+  contains a heading, unavailable-official-document warning and About link,
+  with no separate hero artwork. All copy, legal warning, TODO and link are
+  retained. Supplied «Украинский пейзаж под древним дубом» is decorative only:
+  existing HTML copy left/artwork right on desktop, artwork below copy on
+  mobile. Route-local styles follow the published watercolor approach and
+  blend the edges into milk paper; existing fonts and colors remain unchanged.
+  No generated image, invented statute provisions, dates, details or document
+  links. The illustrated book is not presented as an official document.
+  Hero is 576px at 1600, capped at 640px. Mobile artwork is about 258/211px
+  at 390/320. Oak, open book and trident remain visible; secondary far-right
+  landscape is cropped and fine details shrink on mobile.
+  Existing Sharp WebP quality 82/effort 6 converts the 2,952,661-byte 1983x793
+  PNG to statut-oak-principles.webp (1600x640, 278,354 bytes) and
+  statut-oak-principles-mobile.webp (780x515, 174,304 bytes). Mobile source
+  crop: x=580, y=0, 1200x793, retaining the complete source height. Original
+  is not copied into the site. EXIF/XMP/ICC metadata, including EXIF GPS,
+  absent. Exactly one suitable WebP loads. Empty alt, aria-hidden and
+  pointer-events none preserve the screen-reader tree and keyboard targets.
+  PASS: build, lint, TypeScript, four site unit tests and five OAuth Worker
+  tests. Before/after Edge/Chromium QA at 1600/390/320 verifies unchanged
+  legal copy, notice, links, typography, SEO, scripts, Header/Footer and ARIA.
+  Real keyboard focus and Enter About-link navigation pass at all three
+  widths (HTTP 200, correct destination/title). No forms, external requests,
+  console/CSP errors, horizontal overflow or mobile text overlap. Additional
+  900/901/1024 checks pass. Minimum copy contrast 7.36:1 (notice), heading
+  10.63:1, About link 8.64:1. Only statute index HTML changes; all other 26
+  HTML files and all existing assets are byte-identical to main, including
+  privacy and personal-data pages. New local CSS: 1,194 bytes (447 gzip).
+  No other page, CMS/schema, OAuth, CI/Cloudflare, CSP, dependency or
+  architecture changes; no new JS/services/components. npm audit retains
+  nine existing findings (seven high, two moderate), without unrelated fixes.
+  Evidence/screenshots: ignored outputs/statut-art; QA helpers: work/. Other
+  browser engines are untested. Local experiment only: no push, PR, merge
+  or deployment. Awaiting owner visual approval. STOP.
+
 - 2026-10-11: owner-approved contacts watercolor design on
   codex/contacts-watercolor-experiment, created from freshly fetched main
   bc3b518. All nine preceding artistic pages are published and unchanged.

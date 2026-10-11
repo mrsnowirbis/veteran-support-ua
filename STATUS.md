@@ -1,12 +1,15 @@
 # DONE
 
-- 2026-10-11: local privacy watercolor experiment on
+- 2026-10-11: owner-approved privacy watercolor design on
   codex/privacy-watercolor-experiment, created from freshly fetched main
   2f0bc71. All eleven preceding artistic pages are published and unchanged;
   statute post-release documentation is preserved on its own branch.
   Actual route /privacy/; source src/pages/privacy.astro. Existing PageIntro
-  title, draft description, eyebrow, Home link, legal-draft warning and all
-  three legal-placeholder sections retained verbatim. No legal facts, data
+  title, eyebrow, Home link, legal-draft warning and three sections retained.
+  Only owner-requested wording changes: «Перед production потрібна юридична
+  перевірка» becomes «Перед публікацією потрібна юридична перевірка» in
+  introduction and metadata; «Це placeholder» becomes «Це тимчасовий текст».
+  All other copy and legal assertions remain verbatim. No legal facts, data
   collection claims, contacts, retention periods, services or forms added.
   Supplied «Сад приватності» illustration is used without generation or
   repainting: HTML copy left/artwork right on desktop, artwork below copy on
@@ -36,8 +39,17 @@
   other sections untouched. npm audit retains nine existing findings (seven
   high, two moderate); no unrelated fixes or dependency updates. Evidence
   and before/after screenshots: outputs/privacy-art; QA helpers: work/.
-  Other browser engines untested. Local commit only; no push, PR, merge or
-  deployment. Awaiting owner visual approval. STOP.
+  Other browser engines untested. Owner approved 1d2505f for publication
+  with the two wording corrections. Exact source comparison confirms no
+  changes to approved CSS/composition or any other source text; WebP files
+  unchanged. Fresh main remains 2f0bc71; no conflicts or unrelated changes.
+  Release build, lint, TypeScript and all nine unit tests repeat PASS.
+  Local wording/visual/keyboard checks PASS at 1600/390/320; contrast and
+  overflow checks also PASS at 900/901/1024. Production baseline saved for
+  26 other routes and privacy before release: outputs/privacy-release.
+  Publication requires PR CI success on the latest head and strict protected
+  main; admins enforced, conversation resolution retained, required reviewer
+  count zero. No protection bypass or force push.
 
 - 2026-10-11: owner-approved statute watercolor design on
   codex/statut-watercolor-experiment, created from freshly fetched main

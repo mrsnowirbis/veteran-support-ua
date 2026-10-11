@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-11: local get-help watercolor experiment on
+- 2026-10-11: owner-approved get-help watercolor design on
   codex/get-help-watercolor-experiment, created from freshly fetched main
   76fa251. All eight preceding artistic pages are published and unchanged.
   Previous help post-release documentation remains on its own branch.
@@ -38,8 +38,17 @@
   dependency, architecture or security-model changes; no new JS/services.
   npm audit retains nine existing findings (seven high, two moderate),
   without unrelated fixes. Screenshots/reports: ignored outputs/get-help-art;
-  QA helpers: work/. Other browser engines are untested. Local experiment
-  only: no push, PR, merge or deployment. Awaiting owner visual approval.
+  QA helpers: work/. Other browser engines are untested. Owner approved
+  commit 735f6bb for publication after desktop/390/320 visual review.
+  Release checks repeated against freshly fetched main 76fa251: build,
+  lint, TypeScript and all nine existing unit tests pass. Scope remains
+  only otrymaty-dopomohu.astro, two approved WebP and STATUS.md; 26 other
+  HTML files and all existing assets remain byte-identical. Production
+  baseline saved for 26 unrelated routes and get-help at 1600/390/320,
+  including unchanged notices, legal links and all eight disabled controls.
+  Publication follows mandatory PR CI, strict up-to-date checks,
+  admin-enforced main protection and resolved conversations, with zero
+  required reviewer approvals, then automatic Cloudflare Pages deployment.
 
 - 2026-10-11: owner-approved help watercolor design on
   codex/help-watercolor-experiment, created from freshly fetched main 7a87bb5.

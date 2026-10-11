@@ -161,7 +161,9 @@ const hasYouTubeThumbnails =
                         meta={
                           e.data.deadline
                             ? (isExpired(e.data.deadline) ? 'Термін минув · ' : 'До ') + dateLabel(e.data.deadline)
-                            : 'Термін ще не визначено'
+                            : !e.data.demo && !e.data.provider && !e.data.externalUrl
+                              ? dateLabel(e.data.publishedDate)
+                              : 'Термін ще не визначено'
                         }
                         demo={e.data.demo}
                         index={index}

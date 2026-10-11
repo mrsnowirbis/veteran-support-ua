@@ -1,9 +1,11 @@
 # DONE
 
-- 2026-10-11: LOCAL watercolor frame experiment on
+- 2026-10-11: owner-approved shared watercolor frame on
   codex/watercolor-frame-experiment, created from freshly fetched main
-  e38bc532 (all thirteen published page illustrations present). No PR,
-  push, merge or deployment; awaiting owner visual approval.
+  e38bc532 (all thirteen published page illustrations present).
+  Approved design commit 8bddc3e is unchanged. Owner authorized protected
+  publication; mandatory PR CI, merge, deployment and production checks
+  must complete before this release can be reported as published.
   Shared DefaultLayout imports watercolor-frame.css and adds two empty,
   aria-hidden, pointer-inert edge rails. Header/Footer markup, all page
   files, text, reading widths, hero artwork, links, forms and security

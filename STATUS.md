@@ -1,5 +1,38 @@
 # DONE
 
+- 2026-10-11: PREPARED FOR REVIEW round-table event article on
+  codex/noetychnyi-vybir-round-table, from freshly fetched main de87cdfd.
+  Route: /podii/rosiisko-ukrainska-viina-noetychnyi-vybir/; event date
+  2026-07-17. Supplied TXT is the sole editorial source: exact title,
+  author paragraphs, emphasis, section order, participant names, source
+  and all seven timestamp targets preserved. Title/date/opening paragraph
+  moved verbatim into existing frontmatter/rendered metadata; editorial
+  video placeholder replaced by the existing trusted YouTubeVideo at its
+  original position, and both read-also notes became real story links.
+  Existing Petruk and Ryzhko/Railian stories receive append-only links
+  to the event and their 15:20/48:10 speeches; no duplicate stories.
+  Owner explicitly approved a route-only CSP exception for
+  https://www.youtube-nocookie.com and confirmed cover republication rights.
+  Genuine video frame captured at 41:38 from kkHb6059XpE, without player UI
+  or synthetic edits: 1280x720 PNG 1,047,976 bytes -> WebP 54,068 bytes,
+  no EXIF/XMP/ICC/GPS. Caption describes only the visible table and flag.
+  Existing publication template adds optional trusted content slot/player
+  opt-in; default rendering and Markdown sanitization stay unchanged.
+  No collection schema, CMS, OAuth, navigation, design, dependency or
+  other security directive changes. HTTP CSP opt-in applies only to the
+  new event route; other events, home and admin keep their original policy.
+  PASS: build (27 pages), lint, TypeScript, existing 9 unit tests, diff check;
+  Edge/Chromium 1600/390/320, responsive 16:9 iframe, actual playback with
+  correct video ID, all seven YouTube timestamps seeking to exact positions,
+  local links/reciprocal story navigation, keyboard skip/focus, contrast
+  7.42:1 ordinary text, no horizontal overflow or console/CSP errors.
+  Source-to-Markdown comparison confirms only technical editorial changes;
+  existing story text is byte-preserved before appended links. Built HTML
+  differs only for the two linked stories, automatic events index and new
+  event article; all other existing public pages and admin are byte-identical.
+  Evidence/screenshots: outputs/noetychnyi-vybir/README.md (ignored).
+  PR only for owner review; no merge or production publication authorized.
+
 - 2026-10-11: owner-approved shared watercolor frame on
   codex/watercolor-frame-experiment, created from freshly fetched main
   e38bc532 (all thirteen published page illustrations present).

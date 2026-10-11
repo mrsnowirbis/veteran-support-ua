@@ -68,3 +68,9 @@ demo: false
 ## Пов’язана подія
 
 [Андрій Петрук виступив на конференції →](/podii/holos-veteraniv-petruk-konferentsiia/)
+
+## Виступ на круглому столі
+
+[Дивитися виступ Андрія Петрука — 15:20](https://www.youtube.com/watch?v=kkHb6059XpE&t=920s)
+
+[«Російсько-українська війна: ноетичний вибір» — матеріал про зустріч →](/podii/rosiisko-ukrainska-viina-noetychnyi-vybir/)

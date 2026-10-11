@@ -1,0 +1,114 @@
+/* Public layout only. The CMS has its own document and never imports this file. */
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+}
+
+.watercolor-frame {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  body {
+    --wash-width: clamp(8px, calc((100vw - 1440px) / 2 - 16px), 160px);
+    --corner-width: clamp(8px, calc((100vw - 1280px) / 2 - 24px), 208px);
+  }
+
+  .watercolor-frame {
+    position: absolute;
+    z-index: 4;
+    inset-block: 0;
+    display: block;
+    width: var(--wash-width);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .watercolor-frame::before,
+  .watercolor-frame::after,
+  .site-header::before,
+  .site-header::after {
+    position: absolute;
+    content: '';
+    pointer-events: none;
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+  }
+
+  .watercolor-frame::before,
+  .site-header::before,
+  .site-header::after {
+    inset-block: 0;
+    width: var(--wash-width);
+    background-image: url('/images/watercolor-frame-washes.webp');
+    background-size: max(304px, calc(var(--wash-width) * 2)) auto;
+    background-repeat: repeat-y;
+    opacity: .5;
+  }
+
+  .watercolor-frame::after {
+    bottom: 0;
+    width: var(--corner-width);
+    aspect-ratio: 152 / 309;
+    background-image: url('/images/watercolor-frame-corners.webp');
+    opacity: .7;
+  }
+
+  .watercolor-frame-left,
+  .watercolor-frame-left::before,
+  .watercolor-frame-left::after,
+  .site-header::before {
+    left: 0;
+    background-position: left bottom;
+  }
+
+  .watercolor-frame-right,
+  .watercolor-frame-right::before,
+  .watercolor-frame-right::after,
+  .site-header::after {
+    right: 0;
+    background-position: right bottom;
+  }
+
+  .watercolor-frame-left::before,
+  .watercolor-frame-left::after,
+  .site-header::before {
+    mask-image: linear-gradient(90deg, black 55%, transparent);
+  }
+
+  .watercolor-frame-right::before,
+  .watercolor-frame-right::after,
+  .site-header::after {
+    mask-image: linear-gradient(270deg, black 55%, transparent);
+  }
+
+  .watercolor-frame-left::before,
+  .site-header::before {
+    background-position: left top;
+  }
+
+  .watercolor-frame-right::before,
+  .site-header::after {
+    background-position: right top;
+  }
+
+  /* Paint inside the existing header background, below its links and skip link. */
+  .site-header::before,
+  .site-header::after {
+    z-index: -1;
+  }
+
+  .site-header-overlay::before,
+  .site-header-overlay::after {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1439px) {
+  .watercolor-frame,
+  .site-header::before,
+  .site-header::after {
+    opacity: .25;
+  }
+}

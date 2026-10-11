@@ -20,10 +20,19 @@ const sections = [
 <DefaultLayout
   title="Обробка персональних даних"
   description="Попередня структура пояснення обробки даних. Не остаточний юридичний документ."
-  ><PageIntro
+  ><div class="personal-data-hero"><PageIntro
     title="Обробка персональних даних"
     description="Попередня структура пояснення обробки даних. Не остаточний юридичний документ."
-  /><div class="shell section reading">
+  /><picture class="personal-data-art">
+    <source
+      media="(max-width: 900px)"
+      srcset="/images/personal-data-safe-letters-mobile.webp"
+      type="image/webp"
+      width="780"
+      height="468"
+    />
+    <img src="/images/personal-data-safe-letters.webp" width="1600" height="640" alt="" aria-hidden="true" decoding="async" />
+  </picture></div><div class="shell section reading">
     <p class="notice">Юридична чернетка. Перед публікацією потрібні перевірка й погодження.</p>{
       sections.map(([heading, text]) => (
         <section class="text-section">
@@ -36,3 +45,65 @@ const sections = [
     }
   </div></DefaultLayout
 >
+
+<style>
+  .personal-data-hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--background-color);
+  }
+
+  .personal-data-hero :global(.page-intro) {
+    background: transparent;
+  }
+
+  .personal-data-hero :global(.page-intro h1) {
+    max-width: min(46%, 38rem);
+  }
+
+  .personal-data-hero :global(.page-intro .lead) {
+    max-width: min(36%, 28rem);
+  }
+
+  .personal-data-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent 44%, black 54%), linear-gradient(transparent, black 12%, black 88%, transparent);
+    mask-composite: intersect;
+  }
+
+  .personal-data-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+  }
+
+  @media (max-width: 900px) {
+    .personal-data-hero :global(.page-intro) {
+      padding-block-end: 24px;
+    }
+
+    .personal-data-hero :global(.page-intro h1) {
+      max-width: 25ch;
+    }
+
+    .personal-data-hero :global(.page-intro .lead) {
+      max-width: 57ch;
+    }
+
+    .personal-data-art {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 780 / 468;
+      mask-image: linear-gradient(transparent, black 10%, black 94%, transparent);
+    }
+
+    .personal-data-art img {
+      height: auto;
+    }
+  }
+</style>

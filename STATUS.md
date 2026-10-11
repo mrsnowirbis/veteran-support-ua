@@ -1,5 +1,55 @@
 # DONE
 
+- 2026-10-11: owner-approved personal-data watercolor design on
+  codex/personal-data-watercolor-experiment, created from freshly fetched
+  main 861bee1. All twelve preceding artistic pages are published and
+  unchanged; privacy post-release documentation remains on its own branch.
+  Actual route /personal-data/; source src/pages/personal-data.astro.
+  Existing title, introduction, metadata, eyebrow, Home link, legal-draft
+  warning and all three sections retained verbatim. No legal claims, forms,
+  analytics, cookies, data handlers, services or dependencies added.
+  Supplied «Романтический закат над рекой и письма» illustration is used
+  without generation or repainting. The published privacy page is the sole
+  code example: HTML copy left/artwork right on desktop, copy above art on
+  mobile, local CSS masks dissolving watercolor edges into milk paper.
+  Desktop height follows existing copy without an artificial min-height;
+  three title lines at 1600 produce a roughly 530px hero. Fonts, colors,
+  navigation, reading-column dimensions, body spacing and section order
+  retained. Mobile art is 234/192px at 390/320. Chest, lock, key, sealed
+  letters and lantern remain visible; fine ornamentation shrinks on mobile.
+  Existing Sharp quality 82/effort 6 converts supplied 1983x793 PNG
+  (2,793,118 bytes) to personal-data-safe-letters.webp (1600x640,
+  228,738 bytes) and personal-data-safe-letters-mobile.webp (780x468,
+  133,990 bytes). Mobile crop x=660, y=0, 1323x793 retains the complete
+  source height and all principal objects. Original PNG not copied into the
+  site. EXIF/XMP/ICC, including EXIF GPS, absent. Exactly one suitable WebP
+  loads. Empty alt, aria-hidden and pointer-events none preserve ARIA and
+  keyboard targets. No extra components or JavaScript.
+  PASS: build, lint, TypeScript and all nine existing unit tests. Before/after
+  Edge/Chromium QA at 1600/390/320 verifies exact legal copy, draft warning,
+  links, fonts, SEO, scripts, Header/Footer, ARIA and unchanged relative body
+  geometry. Real keyboard focus and Enter Home-link navigation PASS, HTTP
+  200. No forms, external requests, console/CSP errors, horizontal overflow
+  or mobile text overlap. Contrast/overflow additionally PASS at 900/901/1024;
+  minimum text contrast 7.36:1. Only personal-data/index.html changes in the
+  build; all other 26 HTML files and all existing assets are byte-identical
+  to main, including privacy/statute pages and CMS configuration/security
+  headers. New route-local CSS: 1,229 bytes (424 gzip). Homepage, other
+  sections, global styles, CMS/OAuth, Cloudflare, security and dependencies
+  untouched. No unrelated audit or refactoring performed.
+  Evidence and before/after screenshots: outputs/personal-data-art;
+  ignored QA helpers: work/. Other browser engines untested. Owner approved
+  289a3dc for publication. Exact source and image comparison confirms no
+  changes to approved design, legal copy, draft warning or links. Fresh main
+  remains 861bee1; clean branch, no conflicts or unrelated changes.
+  Release build, lint, TypeScript and all nine unit tests repeat PASS;
+  all other 26 HTML files and existing resources remain byte-identical.
+  Production baseline saved at 1600/390/320 and for 26 other routes:
+  outputs/personal-data-release. Publication requires mandatory PR CI success
+  on the latest head and strict protected main. Admins enforcement and
+  conversation resolution retained; required reviewer count zero.
+  No protection bypass or force push.
+
 - 2026-10-11: owner-approved privacy watercolor design on
   codex/privacy-watercolor-experiment, created from freshly fetched main
   2f0bc71. All eleven preceding artistic pages are published and unchanged;

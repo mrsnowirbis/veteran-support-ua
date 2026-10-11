@@ -1,10 +1,11 @@
 # DONE
 
-- 2026-10-11: PREPARED FOR REVIEW round-table event article on
+- 2026-10-12: PREPARED FOR REVIEW, PR #40, round-table event article on
   codex/noetychnyi-vybir-round-table, from freshly fetched main de87cdfd.
   Route: /podii/rosiisko-ukrainska-viina-noetychnyi-vybir/; event date
   2026-07-17. Supplied TXT is the sole editorial source: exact title,
-  author paragraphs, emphasis, section order, participant names, source
+  author paragraphs (except the owner's official-name correction below),
+  emphasis, section order, participant names, source
   and all seven timestamp targets preserved. Title/date/opening paragraph
   moved verbatim into existing frontmatter/rendered metadata; editorial
   video placeholder replaced by the existing trusted YouTubeVideo at its
@@ -21,13 +22,28 @@
   No collection schema, CMS, OAuth, navigation, design, dependency or
   other security directive changes. HTTP CSP opt-in applies only to the
   new event route; other events, home and admin keep their original policy.
-  PASS: build (27 pages), lint, TypeScript, existing 9 unit tests, diff check;
+  Official organization name corrected at the owner's request to
+  «Всеукраїнська асоціація психологів травмафокусованої практики».
+  Video placement now locates the semantic #video-recording link through
+  the existing sanitize-html parser dependency, independent of its label,
+  attribute order, heading text or inline formatting. Removing the link
+  falls back to the matching YouTube link, then the article end; no build
+  exception. Mixed author paragraphs/images are preserved. SafeContent
+  sanitization, the trusted player, fixed video ID and CSP remain unchanged.
+  Added tests/event-video.test.mjs: edited labels/formatting/paragraphs,
+  absent/repeated markers, and two actual isolated Astro builds after
+  Decap-style edits or removal of placement/full-video links.
+  PASS: build (27 pages), lint, TypeScript, all 12 tests, diff check;
   Edge/Chromium 1600/390/320, responsive 16:9 iframe, actual playback with
   correct video ID, all seven YouTube timestamps seeking to exact positions,
   local links/reciprocal story navigation, keyboard skip/focus, contrast
   7.42:1 ordinary text, no horizontal overflow or console/CSP errors.
-  Source-to-Markdown comparison confirms only technical editorial changes;
-  existing story text is byte-preserved before appended links. Built HTML
+  Source-to-Markdown comparison confirms only technical editorial changes
+  plus the approved organization-name correction; HTML compared with the
+  previous PR preview differs only by that name, keeping the same design
+  and player position. Run tests: node --test tests/*.test.mjs
+  workers/decap-oauth/worker.test.mjs. Existing story text is byte-preserved.
+  Built HTML
   differs only for the two linked stories, automatic events index and new
   event article; all other existing public pages and admin are byte-identical.
   Evidence/screenshots: outputs/noetychnyi-vybir/README.md (ignored).

@@ -5,6 +5,7 @@ import Publication from '../../components/Publication.astro'
 import SafeContent from '../../components/SafeContent.astro'
 import YouTubeVideo from '../../components/YouTubeVideo.astro'
 import { visibleContent } from '../../utils/content'
+import { splitEventVideoContent } from '../../utils/event-video'
 export async function getStaticPaths() {
   const entries = await getCollection('events', visibleContent)
   const paths = entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }))
@@ -15,14 +16,13 @@ interface Props { entry: CollectionEntry<'events'> }
 const { entry } = Astro.props
 // This approved article reuses the trusted player without expanding the CMS schema.
 const roundTable = entry.id === 'rosiisko-ukrainska-viina-noetychnyi-vybir'
-const videoMarker = '<p><a href="#video-recording">Перейти до вбудованого відеоплеєра ↓</a></p>'
-const articleParts = roundTable ? entry.rendered?.html.split(videoMarker) : undefined
-if (roundTable && articleParts?.length !== 2) throw new Error('Round-table video placement marker missing')
+const videoUrl = 'https://www.youtube.com/watch?v=kkHb6059XpE'
+const articleParts = roundTable ? splitEventVideoContent(entry.rendered?.html ?? '', videoUrl) : undefined
 ---
 {roundTable && articleParts ? <Publication entry={entry} allowYouTube>
   <Fragment slot="content">
     <SafeContent><Fragment set:html={articleParts[0]} /></SafeContent>
-    <div id="video-recording"><YouTubeVideo url="https://www.youtube.com/watch?v=kkHb6059XpE" title={entry.data.title} /></div>
+    <div id="video-recording"><YouTubeVideo url={videoUrl} title={entry.data.title} /></div>
     <SafeContent><Fragment set:html={articleParts[1]} /></SafeContent>
   </Fragment>
 </Publication> : <Publication entry={entry} />}

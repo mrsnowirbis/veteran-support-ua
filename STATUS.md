@@ -1,6 +1,6 @@
 # DONE
 
-- 2026-10-11: local contacts watercolor experiment on
+- 2026-10-11: owner-approved contacts watercolor design on
   codex/contacts-watercolor-experiment, created from freshly fetched main
   bc3b518. All nine preceding artistic pages are published and unchanged.
   Previous get-help post-release documentation is preserved on its own branch.
@@ -34,8 +34,16 @@
   no new JS/services. npm audit retains nine existing findings (seven high,
   two moderate), without unrelated fixes. Screenshots/reports: ignored
   outputs/contacts-art; QA helpers: work/. Other browser engines are untested.
-  Local experiment only: no push, PR, merge or deployment. Awaiting owner
-  visual approval. STOP.
+  Owner approved commit 2735a5b for publication after desktop/390/320 review.
+  Release checks repeated against freshly fetched main bc3b518: build,
+  lint, TypeScript and all nine existing unit tests pass. Scope remains only
+  kontakty.astro, two approved WebP and STATUS.md; 26 other HTML files and
+  all existing assets remain byte-identical. Production baseline saved for
+  26 unrelated routes and contacts at 1600/390/320, preserving preliminary
+  copy, notice, section order and links. Publication follows mandatory PR CI,
+  strict up-to-date checks, admin-enforced main protection and resolved
+  conversations, with zero required reviewer approvals, then automatic
+  Cloudflare Pages deployment. Conflicts or failing CI require stopping.
 
 - 2026-10-11: owner-approved get-help watercolor design on
   codex/get-help-watercolor-experiment, created from freshly fetched main

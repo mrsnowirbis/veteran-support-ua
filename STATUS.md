@@ -1,5 +1,32 @@
 # DONE
 
+- 2026-10-12: PREPARED FOR REVIEW education cover and events/navigation fixes
+  on codex/education-cover-events-navigation, from current main f7b5aa8e
+  (PR #41 already published). The education listing did not pass an image
+  to ContentCard. This article's cover is in Markdown, not frontmatter:
+  education has no image field. Reuse the first validated local Markdown
+  image via the existing HTML parser; no CMS/schema or article changes.
+  Existing /uploads/education/osvita-round-table.webp is reused unchanged
+  (59,860 bytes), without new or duplicated resources or cover styles.
+  /podii/ now has one Події section; the empty Майбутні події block is
+  removed. Both former groups feed the same list so publications are not
+  lost. All four public events retain their order, text, dates, photos,
+  descriptions and links. Header adds Події -> /podii/ between Історії and
+  Кінотерапія; trailing-slash normalization preserves active-link semantics.
+  Existing responsive styles, menu behavior and page design are unchanged.
+  PASS: build (30 pages), lint, TypeScript, all 12 existing tests, diff check.
+  Local Edge/Chromium: /osvita/, /podii/, /istorii/, /vidnovlennia/ and
+  /kinoterapiia/ at 1600/390/320 (15 views); covers load, no horizontal
+  overflow, console/CSP or site resource errors. Mobile menu opens/closes,
+  Escape returns focus, and Події is reachable/activatable by keyboard
+  with visible focus and no overlapping links. Text contrast checked.
+  All 13 local page/anchor targets PASS. Build comparison confirms only
+  /osvita/ and /podii/ change outside Header; other content/Footer/admin
+  and static resources remain identical. No published article, CMS/OAuth,
+  CSP/Cloudflare, dependency, collection or hero artwork changes.
+  Before/after screenshots and verification: outputs/education-events-navigation/
+  (ignored). Review PR only; no merge or production publication performed.
+
 - 2026-10-12: PREPARED FOR REVIEW three thematic articles on
   codex/round-table-thematic-articles, based on current main 99fafba1.
   PR #40 is confirmed merged/published; no duplicate event or existing

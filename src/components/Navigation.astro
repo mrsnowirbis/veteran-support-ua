@@ -5,12 +5,17 @@ const items = [
   ['Про нас', '/pro-nas'],
   ['Відновлення', '/vidnovlennia'],
   ['Історії', '/istorii'],
+  ['Події', '/podii/'],
   ['Кінотерапія', '/kinoterapiia'],
   ['Освіта', '/osvita'],
   ['Волонтерство', '/volonterstvo'],
   ['Контакти', '/kontakty'],
 ]
 const current = Astro.url.pathname.replace(/\/$/, '') || '/'
+const isCurrent = (href: string) => {
+  const path = href.replace(/\/$/, '') || '/'
+  return current === path || (path !== '/' && current.startsWith(path + '/'))
+}
 ---
 
 <div class="shell navigation">
@@ -25,7 +30,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/'
           <li>
             <a
               href={href}
-              aria-current={current === href || (href !== '/' && current.startsWith(href + '/')) ? 'page' : undefined}
+              aria-current={isCurrent(href) ? 'page' : undefined}
             >
               {label}
             </a>

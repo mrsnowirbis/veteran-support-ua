@@ -44,7 +44,7 @@ body {
     background-image: url('/images/watercolor-frame-washes.webp');
     background-size: max(304px, calc(var(--wash-width) * 2)) auto;
     background-repeat: repeat-y;
-    opacity: .5;
+    opacity: .62;
   }
 
   .watercolor-frame::after {
@@ -52,7 +52,7 @@ body {
     width: var(--corner-width);
     aspect-ratio: 152 / 309;
     background-image: url('/images/watercolor-frame-corners.webp');
-    opacity: .7;
+    opacity: .86;
   }
 
   .watercolor-frame-left,
@@ -106,9 +106,12 @@ body {
 }
 
 @media (min-width: 769px) and (max-width: 1439px) {
-  .watercolor-frame,
+  .watercolor-frame {
+    opacity: .25;
+  }
+
   .site-header::before,
   .site-header::after {
-    opacity: .25;
+    opacity: .31;
   }
 }

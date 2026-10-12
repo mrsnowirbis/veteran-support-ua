@@ -2,6 +2,7 @@
 import DefaultLayout from '../layouts/DefaultLayout.astro'
 import PageIntro from './PageIntro.astro'
 import ContentCard from './ContentCard.astro'
+import { parseDocument, DomUtils } from 'htmlparser2'
 import { youtubeThumbnail } from '../utils/youtube'
 import { loadContent, dateLabel, splitEvents, isExpired, dateTimeLabel, contentPath, localMedia } from '../utils/content'
 interface Props {
@@ -24,6 +25,12 @@ const categories =
         'Дистанційні професії',
       ]
 const eventGroups = splitEvents(data.events)
+// Education has no cover field; reuse the first local image in its Markdown.
+const educationCover = (html = '') => DomUtils.findOne(
+  node => node.name === 'img' && localMedia(node.attribs.src),
+  parseDocument(html).children,
+  true,
+)?.attribs.src
 const hasYouTubeThumbnails =
   kind === 'recovery'
     ? data.recovery.some((e) => !e.data.image && Boolean(youtubeThumbnail(e.data.video ?? '')))
@@ -158,6 +165,7 @@ const hasYouTubeThumbnails =
                         title={e.data.title}
                         description={e.data.description}
                         href={contentPath('osvita', e.id)}
+                        image={educationCover(e.rendered?.html)}
                         meta={
                           e.data.deadline
                             ? (isExpired(e.data.deadline) ? 'Термін минув · ' : 'До ') + dateLabel(e.data.deadline)
@@ -185,8 +193,7 @@ const hasYouTubeThumbnails =
       kind === 'events' &&
         (
           [
-            ['Майбутні події', eventGroups.upcoming],
-            ['Минулі події', eventGroups.past],
+            ['Події', [...eventGroups.upcoming, ...eventGroups.past]],
           ] as const
         ).map(([heading, items]) => (
           <section class="category-section">

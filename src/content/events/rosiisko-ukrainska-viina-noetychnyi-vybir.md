@@ -136,3 +136,9 @@ demo: false
 **Джерело:** [повний відеозапис круглого столу](https://www.youtube.com/watch?v=kkHb6059XpE), YouTube-канал «ТОВАРИСТВО ЗНАННЯ УКРАЇНИ та УНІВЕРСИТЕТ».
 
 *Матеріал підготовлено за відеозаписом заходу від 17 липня 2026 року.*
+
+## Читайте також
+
+- [Девід і Гусман: колумбійці, які стали на захист України](/istorii/devid-i-husman-kolumbiitsi-na-zakhysti-ukrainy/).
+- [Ноетичний вибір: як знаходити сенс під час війни](/vidnovlennia/noetychnyi-vybir-sens-pid-chas-viiny/).
+- [Освіта після поранення: нові можливості для ветеранів](/osvita/osvita-pislia-poranennia-mozhlyvosti-veteraniv/).

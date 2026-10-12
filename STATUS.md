@@ -1,6 +1,43 @@
 # DONE
 
-- 2026-10-12: PREPARED FOR REVIEW, PR #40, round-table event article on
+- 2026-10-12: PREPARED FOR REVIEW three thematic articles on
+  codex/round-table-thematic-articles, based on current main 99fafba1.
+  PR #40 is confirmed merged/published; no duplicate event or existing
+  Petruk/Ryzhko stories. Supplied transcript is the primary source; draft
+  texts and editorial review prepared before repository content files.
+  New routes: /istorii/devid-i-husman-kolumbiitsi-na-zakhysti-ukrainy/,
+  /vidnovlennia/noetychnyi-vybir-sens-pid-chas-viiny/,
+  /osvita/osvita-pislia-poranennia-mozhlyvosti-veteraniv/.
+  Source ranges: 23:05–33:15; 35:02–41:25; 41:25–45:25 + 48:10–55:15.
+  Gusman's three wars include Ukraine. No invented quotations, biography,
+  earlier conflicts, injury circumstances or rehabilitation outcomes.
+  Frankl/noetic terms normalized and basic concepts cross-checked with
+  the Viktor Frankl Institute; no treatment guarantee. Education framed
+  explicitly as July 2026 discussion, not current enrollment/program offer.
+  Ambiguous ASR details omitted or attributed cautiously; applications
+  are not presented as completed education. Ruslan's existing story linked.
+  All three link to full/timestamped video and main event; event gains an
+  append-only Читайте також section, retaining its player and old links.
+  Three genuine 1280x720 video covers, rights for this recording previously
+  confirmed by owner: 25:45 (49,442-byte WebP), 37:12 (59,474), 42:38 (59,860).
+  PNG originals 991,054 / 1,103,708 / 1,079,635 bytes; EXIF/XMP/ICC/GPS removed.
+  Education cover uses native Markdown, without adding a collection field.
+  Minimal education-card metadata adjustment: non-demo editorial entries
+  with no provider/application URL/deadline display publication date;
+  original program/demo deadline labels and all styles remain unchanged.
+  PASS: build 30 pages, lint, TypeScript, all existing 12 tests, diff check.
+  Edge/Chromium 1600/390/320 on all three articles: images, keyboard skip/
+  focus, reciprocal event links, Ruslan link, four video timestamp targets,
+  primary-source link; no console/CSP errors or horizontal overflow.
+  Existing stories are byte-identical; event text is preserved before
+  appended links. Existing-page differences are only automatic home and
+  three section listings plus the linked event; other HTML/admin unchanged.
+  No CMS/schema, OAuth, CSP/Cloudflare, dependencies, navigation, hero
+  artwork or design changes. Editorial report/assets/screenshots and
+  verification: outputs/round-table-thematic/ (ignored). One review PR only;
+  no merge or production publication authorized.
+
+- 2026-10-12: PUBLISHED, PR #40, round-table event article on
   codex/noetychnyi-vybir-round-table, from freshly fetched main de87cdfd.
   Route: /podii/rosiisko-ukrainska-viina-noetychnyi-vybir/; event date
   2026-07-17. Supplied TXT is the sole editorial source: exact title,
@@ -47,7 +84,9 @@
   differs only for the two linked stories, automatic events index and new
   event article; all other existing public pages and admin are byte-identical.
   Evidence/screenshots: outputs/noetychnyi-vybir/README.md (ignored).
-  PR only for owner review; no merge or production publication authorized.
+  Owner-approved squash merge: 99fafba12bebd2aec2362db35436d573d9fcc6c1.
+  Production deployment cd85dcc5-7938-4e36-969c-a9ac6604133c SUCCESS;
+  published article/player/timestamps/reciprocal links passed production checks.
 
 - 2026-10-11: owner-approved shared watercolor frame on
   codex/watercolor-frame-experiment, created from freshly fetched main

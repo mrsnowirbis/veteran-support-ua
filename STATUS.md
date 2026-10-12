@@ -1,5 +1,28 @@
 # DONE
 
+- 2026-10-12: PREPARED FOR REVIEW approved watercolor-frame variant B on
+  codex/watercolor-frame-variant-b, from current main 21646402 (published PR #42).
+  Reused the saved/owner-approved visibility prototype, without redesign.
+  Only src/styles/watercolor-frame.css: washes .50 -> .62, lower corners
+  .70 -> .86, header washes on 769-1439 .25 -> .31. Split that final selector
+  group so the frame container retains .25; no compounded extra amplification.
+  Existing WebP files (68,148 / 63,854 bytes) unchanged and byte-identical
+  to production. Masks, colors, dimensions/position, fading, pointer-events,
+  z-index and mobile behavior preserved. Both widths stay 8px on 1280/1024.
+  Unapproved Navigation/Footer spacing variants are excluded; all typography,
+  intervals, layout, content, navigation and hero illustrations unchanged.
+  PASS: build (30 pages), lint, TypeScript, all 12 tests and diff check.
+  Compared fresh production before with the integrated local build after:
+  home/personal-data/vidnovlennia x 1600/1280/1024/390/320 (30 views).
+  Exact DOM, text/interactive geometry, font/color/spacing/footer properties,
+  hero sources/styles and all decor properties except approved opacity match.
+  No overflow or JavaScript/CSP errors; keyboard/focus/Escape and hit-test PASS.
+  Decorative layers do not intercept controls. Mobile frame stays hidden,
+  with zero image requests. Admin unchanged after CRLF/LF normalization.
+  Before/after images, measurements and report: outputs/watercolor-frame-variant-b/
+  (ignored). Only this CSS and STATUS.md are in the review PR; no merge or
+  production publication performed. Await approval.
+
 - 2026-10-12: PREPARED FOR REVIEW education cover and events/navigation fixes
   on codex/education-cover-events-navigation, from current main f7b5aa8e
   (PR #41 already published). The education listing did not pass an image

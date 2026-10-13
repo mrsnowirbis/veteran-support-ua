@@ -1,5 +1,33 @@
 # DONE
 
+- 2026-10-13: PREPARED FOR REVIEW homepage «Останні події» on
+  codex/home-latest-events, from current main 3b9331ab (PR #44 published;
+  PR #42 unified events listing/navigation already present).
+  Replaced future-only selection and empty placeholder with up to three
+  visitor-visible events, sorted by event date descending at Astro build time.
+  Reuses loadContent/visibleContent, contentPath, dateLabel and ContentCard;
+  tiny pure latestEvents helper copies the array before sorting/limiting.
+  No clock-based future/past split. Zero entries hides the entire section;
+  one/two entries render only those cards. «Усі події →» points to /podii/.
+  Existing local covers, exact titles/descriptions/dates and full-article links
+  are reused; ordinary card fallback remains available when no cover exists.
+  Existing responsive card-grid/compact cover styles retained; only this
+  section clamps descriptions to four visible lines without changing content.
+  Current order: День разом… (2026-10-03), Ноетичний вибір… (2026-07-17),
+  Голос ветеранів… (2026-06-26). Fourth event remains in /podii/.
+  PASS: build (31 pages), lint, TypeScript, all 14 tests (12 existing + 2 new
+  selection tests covering date order, future/past, 0/1/2/3+, no invented
+  entries/duplicates and input immutability). No demo/content files added.
+  Local 1600/1024/390/320: correct selection, existing covers load, all three
+  article links and /podii/ return HTTP 200, responsive three/one-column layout,
+  keyboard/visible focus, console/CSP and overflow checks PASS.
+  Event text/link contrast: 15 elements checked, minimum 7.42:1.
+  Homepage outside this section, Header/Footer and frame DOM/styles unchanged;
+  all other built HTML/static assets are byte-identical. Only homepage HTML
+  and its scoped CSS bundle differ. No CMS/schema/OAuth/security/dependency changes.
+  Screenshots/baseline comparison/results: outputs/home-latest-events/ (ignored).
+  Separate review PR only; no merge or production publication authorized.
+
 - 2026-10-13: PREPARED FOR REVIEW article «Перша допомога під час бою» on
   codex/persha-dopomoha-pid-chas-boiu, from current main e9a4d924 (PR #43 published).
   Route: /vidnovlennia/persha-dopomoha-pid-chas-boiu/; existing category

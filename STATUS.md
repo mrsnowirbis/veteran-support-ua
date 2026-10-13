@@ -1,5 +1,27 @@
 # DONE
 
+- 2026-10-13: PREPARED FOR REVIEW article «Перша допомога під час бою» on
+  codex/persha-dopomoha-pid-chas-boiu, from current main e9a4d924 (PR #43 published).
+  Route: /vidnovlennia/persha-dopomoha-pid-chas-boiu/; existing category
+  «Психологічні рекомендації». The supplied TXT is preserved in full:
+  title/subtitle moved to title/description, bare source URL made clickable.
+  All five steps, eye/hearing/response contact, medical cautions, prohibition
+  on forced traumatic retelling, source and editorial note are retained.
+  Existing recovery video field embeds AmAeAYCxSMk via YouTubeVideo;
+  owner explicitly approved its standard YouTube thumbnail. No new image files.
+  Existing CSP already permits this player; no component/schema/CMS/security changes.
+  PASS: Astro build (31 pages), lint, TypeScript, all 12 existing tests.
+  Local 1600/390/320: full text and order, category/card/thumbnail/link,
+  responsive iframe, keyboard focus/skip link, console/CSP and overflow checks PASS.
+  Text/link contrast: 75 elements checked, minimum 7.42:1; standard design retained.
+  YouTube oEmbed HTTP 200 confirms the supplied video/channel; actual embedded
+  playback verified on desktop with progressing playback time and no media error.
+  Build comparison: new article, recovery listing and sitemap only; homepage,
+  other pages, admin and existing static assets remain byte-identical.
+  Screenshots/source comparison/verification: outputs/first-aid-article/ (ignored).
+  Only the new Markdown and STATUS.md are in scope. Review PR only;
+  no merge or production publication authorized.
+
 - 2026-10-12: PREPARED FOR REVIEW approved watercolor-frame variant B on
   codex/watercolor-frame-variant-b, from current main 21646402 (published PR #42).
   Reused the saved/owner-approved visibility prototype, without redesign.

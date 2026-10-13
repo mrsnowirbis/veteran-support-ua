@@ -5,9 +5,11 @@ import SupportCTA from '../components/SupportCTA.astro'
 import SupportIcon from '../components/SupportIcon.astro'
 import HeroArtwork from '../components/HeroArtwork.astro'
 import '../styles/approved-home.css'
-import { loadContent, dateLabel, splitEvents } from '../utils/content'
+import { loadContent, dateLabel, contentPath } from '../utils/content'
+import { latestEvents } from '../utils/events'
 import { youtubeThumbnail } from '../utils/youtube'
 const { recovery, stories, events } = await loadContent()
+const homeEvents = latestEvents(events)
 const homeRecovery = recovery.slice(0, 3)
 const hasYouTubeThumbnails = homeRecovery.some((e) => !e.data.image && Boolean(youtubeThumbnail(e.data.video ?? '')))
   || stories.some((e) => !e.data.image && Boolean(youtubeThumbnail(e.data.videos[0]?.url ?? '')))
@@ -95,31 +97,35 @@ const directions = [
       }
     </div>
   </section>
-  <section class="section shell events-home">
+  {homeEvents.length > 0 && <section class="section shell events-home" aria-labelledby="latest-events-title">
     <div class="section-heading">
-      <div><p class="eyebrow">Разом — ближче</p><h2>Найближчі події</h2></div><a class="text-link" href="/podii"
-        >Календар подій →</a>
-    </div>{
-      splitEvents(events)
-        .upcoming.slice(0, 2)
-        .map((e) => (
-          <article class="event-row">
-            <>
-              <span class="event-date">{dateLabel(e.data.date)}</span>
-              <div>
-                <>
-                  {e.data.demo && <span class="demo-tag">Демонстраційна подія</span>}
-                  <h3>{e.data.title}</h3>
-                  <p>{e.data.location}</p>
-                </>
-              </div>
-              <a class="text-link" href={'/podii#' + e.id}>
-                Про подію <span class="sr-only">{e.data.title}</span> →
-              </a>
-            </>
-          </article>
-        ))
-    }{!splitEvents(events).upcoming.length && <p>Нові події буде додано після погодження.</p>}
-  </section>
+      <div><p class="eyebrow">Разом — ближче</p><h2 id="latest-events-title">Останні події</h2></div><a class="text-link" href="/podii/"
+        >Усі події →</a>
+    </div>
+    <div class="card-grid">
+      {homeEvents.map((e, index) => (
+        <ContentCard
+          title={e.data.title}
+          description={e.data.description}
+          href={contentPath('podii', e.id)}
+          image={e.data.image}
+          meta={dateLabel(e.data.date)}
+          compactMedia={true}
+          demo={e.data.demo}
+          index={index}
+        />
+      ))}
+    </div>
+  </section>}
   <SupportCTA />
 </DefaultLayout>
+
+<style>
+  .events-home :global(.content-card) { min-width: 0; overflow-wrap: anywhere; }
+  .events-home :global(.card-copy > p:not(.card-date)) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+</style>

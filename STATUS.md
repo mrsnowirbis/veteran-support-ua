@@ -1,31 +1,34 @@
 # DONE
 
-- 2026-10-15: PREPARED FOR REVIEW organization-leader block on
-  codex/about-organization-leader, based on main f40331e, existing PR #46.
-  Final page: «Про нас» H1 followed by «Керівниця організації» H2, the supplied
-  professional information, full personal address, signature and Facebook.
-  Owner-requested cleanup removes all seven provisional sections: Хто ми,
-  Наша мета, Як ми працюємо, Напрями роботи, Волонтери, Проєкти, Партнери;
-  their copy explicitly described future/unapproved content. No completed
-  factual organization material outside the leader block was found.
-  Removed the provisional-content notice, generic visible intro copy, large
-  decorative hero, its picture/wrappers and all now-unused hero/mask CSS.
-  The entire leader section is byte-identical to 107b563 in source and
-  equivalent in rendered DOM; all seven supplied paragraphs, organization/
-  NVMKC information, gold quote and exact Facebook URL/attributes retained.
-  Existing paper background, edge frame, fonts and responsive reading column
-  remain; no photo, empty media area, new page, dependency or external script.
-  PASS: build (31 routes), lint including strict Astro accessibility rules,
-  TypeScript, all 14 existing tests, diff whitespace and exact-content checks.
-  Browser checks at 1600/1024/390/320: correct H1/H2/H3 hierarchy, no empty
-  blocks/overflow, 36px title-to-section gap, unchanged background/font,
-  keyboard access to Facebook and visible 3px focus; no page console errors.
+- 2026-10-15: PREPARED FOR REVIEW About decoration restoration on
+  codex/restore-about-decoration, from main 7ebc57a (PR #46 squash-merged
+  and verified in production). A new PR restores only the decoration that
+  was removed during the provisional-section cleanup in PR #46.
+  Identified the original artwork and CSS in 4233828/107b563: «Корни и опора»,
+  public/images/about-roots-support.webp (1600x640) and its existing mobile
+  crop about-roots-support-mobile.webp (780x571). Both files are reused as-is.
+  Restored the right-aligned desktop hero, original 380px/40vw/720px sizing,
+  intersecting horizontal/lower masks, object-fit and 900px responsive switch.
+  Mobile retains the original crop below the title and vertical edge fade.
+  Adaptation: only «Про нас» remains in the banner; no intro copy/breadcrumb/
+  eyebrow or provisional warning/sections return. Removed the extra content
+  wrapper top padding so the unchanged leader section follows the artwork.
+  The complete leader section is byte-identical to main in source and
+  equivalent in rendered DOM. Professional information, all seven supplied
+  paragraphs, organization/NVMKC information, gold quote, signature and exact
+  safe Facebook URL/attributes are retained, with the same reading column
+  and internal styles. Decoration has empty alt/aria-hidden, pointer-events
+  disabled, and never covers the title or the leader text.
+  PASS: build (31 routes), TypeScript, lint with strict Astro accessibility,
+  all 14 existing tests; desktop/mobile 1600/901/900/390/320 with loaded
+  responsive assets, no overflow/empty blocks/console or CSP errors,
+  H1/H2/H3/H3 semantics and Facebook keyboard access/visible 3px focus.
   Build comparison: only /pro-nas/index.html and its scoped CSS differ;
-  every other existing page/static resource is byte-identical. Only
-  src/pages/pro-nas.astro and STATUS.md change in Git. Navigation, Footer,
-  CMS, OAuth, CSP and Cloudflare configuration unchanged.
-  Verification: work/about-leader-cleanup/verification.json (ignored).
-  Update existing PR #46 only; no merge or production publication authorized.
+  all other pages/assets, including the global watercolor frame, unchanged.
+  Only src/pages/pro-nas.astro and STATUS.md change in Git. No new images,
+  dependencies, global styles, navigation, Footer, CMS, OAuth, CSP or
+  Cloudflare configuration changes. Evidence: work/about-decoration-restore/
+  (ignored). Review PR only; no merge or production publication authorized.
 
 - 2026-10-13: PREPARED FOR REVIEW homepage «Останні події» on
   codex/home-latest-events, from current main 3b9331ab (PR #44 published;

@@ -14,11 +14,20 @@
   Prepared docs/CUSTOM-DOMAINS.md with audit, exact IDNs, DNS/TLS/CAA/DS
   gates, redirect-only .укр 301 preserving path/query, proposed temporary
   admin 302 to the existing pages.dev CMS, activation and realistic rollback.
-  Cloudflare Dashboard needs login; no standard local API/Wrangler auth found.
-  Assigned Cloudflare NS/zone IDs/current project settings/permissions remain
-  unverified. No Cloudflare zones, custom domains, draft/live rules, NS, DS,
-  DNSSEC or build variables were created or changed. Await account access;
-  never invent NS. Source preparation only, no final switch authorized.
+  After the owner's login, Dashboard access confirmed. Created two Free zones
+  with manual DNS entry, no imported/user DNS records. Both separately assign
+  bruce.ns.cloudflare.com and jade.ns.cloudflare.com. Zone IDs: .org
+  404feb104263216d8c624273d50e9ded; .укр ace8bdeaf7da542d05cffe95b94727a9.
+  Both remain pending (Domains: Invalid nameservers), old delegation unchanged.
+  DNSSEC is not enabled. .укр Universal SSL is enabled by default but has no
+  certificates yet. Saved two Single Redirect drafts: alias 301 to primary;
+  primary /admin[/...] 302 to pages.dev. Both Disabled, 0 active; path/query
+  settings verified. No rule enabled, no NS/DS/DNSSEC, production custom domain,
+  production build variable or OAuth changes. Dashboard confirms main, build
+  npm run build -> dist, no custom domains and no SITE_URL. Local API/Wrangler
+  auth still unavailable; no tokens created or browser credentials extracted.
+  Zone/draft preparation only, no final switch authorized. NS must not change
+  before records, Pages binding, TLS and draft activation are coordinated.
   Minimal code: Astro site reads SITE_URL with unchanged example.invalid
   fallback. Without the variable all 128 generated files are byte-identical
   to main. Local build with the future primary changes only canonical/OG/
@@ -27,7 +36,10 @@
   lint, all 14 existing tests and diff check. npm audit retains nine existing
   findings (seven high, two moderate); dependencies unchanged.
   Only astro.config.mjs, docs/CUSTOM-DOMAINS.md and STATUS.md in scope.
-  Evidence: work/domain-prep/ (ignored). Separate PR; no automatic merge.
+  Evidence: work/domain-prep/ (ignored); Dashboard screenshots in chat artifacts.
+  PR #49 remains open; docs updated with actual NS and completed preparation.
+  Source checks remain valid: subsequent changes are documentation only.
+  No automatic merge or final switch.
 
 - 2026-10-13: PREPARED FOR REVIEW homepage «Останні події» on
   codex/home-latest-events, from current main 3b9331ab (PR #44 published;

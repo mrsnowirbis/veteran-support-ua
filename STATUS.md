@@ -1,34 +1,33 @@
 # DONE
 
-- 2026-10-15: PREPARED FOR REVIEW About decoration restoration on
-  codex/restore-about-decoration, from main 7ebc57a (PR #46 squash-merged
-  and verified in production). A new PR restores only the decoration that
-  was removed during the provisional-section cleanup in PR #46.
-  Identified the original artwork and CSS in 4233828/107b563: «Корни и опора»,
-  public/images/about-roots-support.webp (1600x640) and its existing mobile
-  crop about-roots-support-mobile.webp (780x571). Both files are reused as-is.
-  Restored the right-aligned desktop hero, original 380px/40vw/720px sizing,
-  intersecting horizontal/lower masks, object-fit and 900px responsive switch.
-  Mobile retains the original crop below the title and vertical edge fade.
-  Adaptation: only «Про нас» remains in the banner; no intro copy/breadcrumb/
-  eyebrow or provisional warning/sections return. Removed the extra content
-  wrapper top padding so the unchanged leader section follows the artwork.
-  The complete leader section is byte-identical to main in source and
-  equivalent in rendered DOM. Professional information, all seven supplied
-  paragraphs, organization/NVMKC information, gold quote, signature and exact
-  safe Facebook URL/attributes are retained, with the same reading column
-  and internal styles. Decoration has empty alt/aria-hidden, pointer-events
-  disabled, and never covers the title or the leader text.
+- 2026-10-15: PREPARED FOR REVIEW header Statut alignment on
+  codex/header-statut-under-logo, from main b7082e7 (About restoration PR #47
+  squash-merged and verified in production). Only Header.astro scoped CSS
+  positions the existing HTML «Статут» link immediately below the original
+  logo, centered on the image rather than the organization-name block.
+  Reuses the existing 76/64/56px responsive image sizes without overriding
+  image styles. Keeps a 44px link target, adds 2px text inset and reserves
+  space for the mobile menu below the full organization name.
+  Existing /statut href, full name, Logo markup, navigation/help links,
+  mobile menu script and Footer are unchanged. No new image/dependency.
   PASS: build (31 routes), TypeScript, lint with strict Astro accessibility,
-  all 14 existing tests; desktop/mobile 1600/901/900/390/320 with loaded
-  responsive assets, no overflow/empty blocks/console or CSP errors,
-  H1/H2/H3/H3 semantics and Facebook keyboard access/visible 3px focus.
-  Build comparison: only /pro-nas/index.html and its scoped CSS differ;
-  all other pages/assets, including the global watercolor frame, unchanged.
-  Only src/pages/pro-nas.astro and STATUS.md change in Git. No new images,
-  dependencies, global styles, navigation, Footer, CMS, OAuth, CSP or
-  Cloudflare configuration changes. Evidence: work/about-decoration-restore/
-  (ignored). Review PR only; no merge or production publication authorized.
+  all 14 existing tests and diff whitespace check. npm audit: the same nine
+  existing findings (seven high, two moderate); dependency files unchanged.
+  Browser: home and /pro-nas/ at 320/390/768/1024/1440/1920 (12 views).
+  Image/link center difference 0px; no overlap, clipping or overflow.
+  Original logo styles/dimensions, full-name dimensions/wrapping, navigation
+  targets and Footer geometry/styles match baseline at every width.
+  Eight keyboard menu open/Escape/focus-return checks PASS. Statut has
+  visible 3px focus, passes hit testing and opens the existing /statut page.
+  No console/CSP errors. Logo SHA256 matches both main and the original in
+  Pictures: 0c25e5b067cf2a44fb4d3598ce186d768d60858fb1a84eb1452d8cfdd4d5911a.
+  Build comparison: Header markup/links unchanged after Astro scope
+  normalization; all 31 page bodies outside Header unchanged apart from
+  the shared CSS filename. All images/scripts/admin/security resources and
+  other styles byte-identical. Only src/components/Header.astro and STATUS.md
+  change in Git. CMS, OAuth, CSP, Cloudflare and page content untouched.
+  Evidence: work/header-statut/ (ignored). Separate review PR only;
+  no merge or production publication authorized.
 
 - 2026-10-13: PREPARED FOR REVIEW homepage «Останні події» on
   codex/home-latest-events, from current main 3b9331ab (PR #44 published;

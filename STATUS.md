@@ -1,5 +1,32 @@
 # DONE
 
+- 2026-10-15: PREPARED FOR REVIEW organization-leader block on
+  codex/about-organization-leader, based on main f40331e, existing PR #46.
+  Final page: «Про нас» H1 followed by «Керівниця організації» H2, the supplied
+  professional information, full personal address, signature and Facebook.
+  Owner-requested cleanup removes all seven provisional sections: Хто ми,
+  Наша мета, Як ми працюємо, Напрями роботи, Волонтери, Проєкти, Партнери;
+  their copy explicitly described future/unapproved content. No completed
+  factual organization material outside the leader block was found.
+  Removed the provisional-content notice, generic visible intro copy, large
+  decorative hero, its picture/wrappers and all now-unused hero/mask CSS.
+  The entire leader section is byte-identical to 107b563 in source and
+  equivalent in rendered DOM; all seven supplied paragraphs, organization/
+  NVMKC information, gold quote and exact Facebook URL/attributes retained.
+  Existing paper background, edge frame, fonts and responsive reading column
+  remain; no photo, empty media area, new page, dependency or external script.
+  PASS: build (31 routes), lint including strict Astro accessibility rules,
+  TypeScript, all 14 existing tests, diff whitespace and exact-content checks.
+  Browser checks at 1600/1024/390/320: correct H1/H2/H3 hierarchy, no empty
+  blocks/overflow, 36px title-to-section gap, unchanged background/font,
+  keyboard access to Facebook and visible 3px focus; no page console errors.
+  Build comparison: only /pro-nas/index.html and its scoped CSS differ;
+  every other existing page/static resource is byte-identical. Only
+  src/pages/pro-nas.astro and STATUS.md change in Git. Navigation, Footer,
+  CMS, OAuth, CSP and Cloudflare configuration unchanged.
+  Verification: work/about-leader-cleanup/verification.json (ignored).
+  Update existing PR #46 only; no merge or production publication authorized.
+
 - 2026-10-13: PREPARED FOR REVIEW homepage «Останні події» on
   codex/home-latest-events, from current main 3b9331ab (PR #44 published;
   PR #42 unified events listing/navigation already present).

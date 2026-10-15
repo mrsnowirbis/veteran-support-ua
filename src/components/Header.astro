@@ -6,3 +6,48 @@ const isHome = Astro.url.pathname === '/'
 <header class:list={['site-header', { 'site-header-overlay': isHome }]}>
   <a class="skip-link" href="#main-content">Перейти до основного вмісту</a><Navigation />
 </header>
+
+<style>
+  .site-header :global(.organization-brand) {
+    --header-logo-size: 76px;
+    min-height: calc(var(--header-logo-size) + 44px);
+  }
+
+  .site-header :global(.organization-brand .brand) {
+    display: flex;
+  }
+
+  .site-header :global(.organization-brand .statut-link) {
+    position: absolute;
+    top: var(--header-logo-size);
+    left: 0;
+    justify-content: center;
+    align-items: flex-start;
+    width: var(--header-logo-size);
+    margin: 0;
+    padding-block-start: 2px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1349px) {
+    .site-header :global(.organization-brand) {
+      --header-logo-size: 64px;
+    }
+  }
+
+  @media (max-width: 649px) {
+    .site-header :global(.organization-brand) {
+      --header-logo-size: 56px;
+      display: block;
+      grid-column: 1 / -1;
+      grid-row: 1;
+      min-height: 0;
+      padding-block-end: 48px;
+    }
+
+    .site-header :global(.responsive-toggle) {
+      grid-row: 1;
+      align-self: end;
+    }
+  }
+</style>

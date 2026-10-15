@@ -37,7 +37,8 @@ const viteConfig = {
 // https://astro.build/config
 export default defineConfig({
   compressHTML: true,
-  site: 'https://example.invalid',
+  // Set SITE_URL only after the custom domain and HTTPS are verified.
+  site: process.env.SITE_URL || 'https://example.invalid',
   integrations: [icon(), sitemap()],
   build: { inlineStylesheets: 'never' },
   vite: viteConfig,

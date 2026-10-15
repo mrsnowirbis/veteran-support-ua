@@ -1,33 +1,45 @@
 # DONE
 
-- 2026-10-15: PREPARED FOR REVIEW header Statut alignment on
-  codex/header-statut-under-logo, from main b7082e7 (About restoration PR #47
-  squash-merged and verified in production). Only Header.astro scoped CSS
-  positions the existing HTML «Статут» link immediately below the original
-  logo, centered on the image rather than the organization-name block.
-  Reuses the existing 76/64/56px responsive image sizes without overriding
-  image styles. Keeps a 44px link target, adds 2px text inset and reserves
-  space for the mobile menu below the full organization name.
-  Existing /statut href, full name, Logo markup, navigation/help links,
-  mobile menu script and Footer are unchanged. No new image/dependency.
-  PASS: build (31 routes), TypeScript, lint with strict Astro accessibility,
-  all 14 existing tests and diff whitespace check. npm audit: the same nine
-  existing findings (seven high, two moderate); dependency files unchanged.
-  Browser: home and /pro-nas/ at 320/390/768/1024/1440/1920 (12 views).
-  Image/link center difference 0px; no overlap, clipping or overflow.
-  Original logo styles/dimensions, full-name dimensions/wrapping, navigation
-  targets and Footer geometry/styles match baseline at every width.
-  Eight keyboard menu open/Escape/focus-return checks PASS. Statut has
-  visible 3px focus, passes hit testing and opens the existing /statut page.
-  No console/CSP errors. Logo SHA256 matches both main and the original in
-  Pictures: 0c25e5b067cf2a44fb4d3598ce186d768d60858fb1a84eb1452d8cfdd4d5911a.
-  Build comparison: Header markup/links unchanged after Astro scope
-  normalization; all 31 page bodies outside Header unchanged apart from
-  the shared CSS filename. All images/scripts/admin/security resources and
-  other styles byte-identical. Only src/components/Header.astro and STATUS.md
-  change in Git. CMS, OAuth, CSP, Cloudflare and page content untouched.
-  Evidence: work/header-statut/ (ignored). Separate review PR only;
-  no merge or production publication authorized.
+- 2026-10-15: PREPARED FOR REVIEW custom-domain migration on
+  codex/custom-domains-preparation, from main faf19ef (header PR #48 published).
+  Primary реабілітація.org -> xn--80aaco6a0as7a0f1cbd.org;
+  alias реабілітація.укр -> xn--80aaco6a0as7a0f1cbd.xn--j1amh.
+  IDN independently converted with .NET/Node and round-trip verified.
+  Public DNS audit through Google/Cloudflare: .org SERVFAIL, old HostSila
+  authorities refuse queries; registry RDAP confirms four old NS and no DS.
+  .укр resolves via two HostSila NS to 217.22.6.69, with legacy MX/SPF;
+  no apex AAAA/CNAME/CAA/DS/DNSKEY found. Owner confirms services unused.
+  Current canonical/OG/sitemap are example.invalid, noindex remains enabled.
+  OAuth /auth: pages.dev accepted (302 to GitHub), new primary rejected (400).
+  Prepared docs/CUSTOM-DOMAINS.md with audit, exact IDNs, DNS/TLS/CAA/DS
+  gates, redirect-only .укр 301 preserving path/query, proposed temporary
+  admin 302 to the existing pages.dev CMS, activation and realistic rollback.
+  After the owner's login, Dashboard access confirmed. Created two Free zones
+  with manual DNS entry, no imported/user DNS records. Both separately assign
+  bruce.ns.cloudflare.com and jade.ns.cloudflare.com. Zone IDs: .org
+  404feb104263216d8c624273d50e9ded; .укр ace8bdeaf7da542d05cffe95b94727a9.
+  Both remain pending (Domains: Invalid nameservers), old delegation unchanged.
+  DNSSEC is not enabled. .укр Universal SSL is enabled by default but has no
+  certificates yet. Saved two Single Redirect drafts: alias 301 to primary;
+  primary /admin[/...] 302 to pages.dev. Both Disabled, 0 active; path/query
+  settings verified. No rule enabled, no NS/DS/DNSSEC, production custom domain,
+  production build variable or OAuth changes. Dashboard confirms main, build
+  npm run build -> dist, no custom domains and no SITE_URL. Local API/Wrangler
+  auth still unavailable; no tokens created or browser credentials extracted.
+  Zone/draft preparation only, no final switch authorized. NS must not change
+  before records, Pages binding, TLS and draft activation are coordinated.
+  Minimal code: Astro site reads SITE_URL with unchanged example.invalid
+  fallback. Without the variable all 128 generated files are byte-identical
+  to main. Local build with the future primary changes only canonical/OG/
+  sitemap origins; design/content/CMS/OAuth/CSP/assets/redirects stay identical.
+  Final local build restored to the default. PASS: both builds, TypeScript,
+  lint, all 14 existing tests and diff check. npm audit retains nine existing
+  findings (seven high, two moderate); dependencies unchanged.
+  Only astro.config.mjs, docs/CUSTOM-DOMAINS.md and STATUS.md in scope.
+  Evidence: work/domain-prep/ (ignored); Dashboard screenshots in chat artifacts.
+  PR #49 remains open; docs updated with actual NS and completed preparation.
+  Source checks remain valid: subsequent changes are documentation only.
+  No automatic merge or final switch.
 
 - 2026-10-13: PREPARED FOR REVIEW homepage «Останні події» on
   codex/home-latest-events, from current main 3b9331ab (PR #44 published;

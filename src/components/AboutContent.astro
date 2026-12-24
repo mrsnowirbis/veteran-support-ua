@@ -1,0 +1,195 @@
+---
+import type { Locale } from '../i18n/config'
+
+/**
+ * Body of the "About us" page, shared by /pro-nas and /en/about/ so that markup and styles are not duplicated.
+ * Ukrainian text is the original, unchanged.
+ */
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+
+const copy = {
+  uk: {
+    title: 'Про нас',
+    leaderHeading: 'Керівниця організації',
+    name: 'Тетяна Марініна',
+    role: 'Керівниця ГО «Всеукраїнська асоціація психологів травмафокусованої практики»',
+    bio: 'Клінічна психологиня, психотерапевтка, офіцерка відділення післягострої та довготривалої реабілітації Національного військово-медичного клінічного центру «Головний військовий клінічний госпіталь» (НВМКЦ «ГВКГ»).',
+    workHeading: 'Про свою роботу',
+    paragraphs: [
+      'У складі мультидисциплінарної команди висококваліфікованих фахівців із реабілітації я допомагаю відновлювати психічне здоров’я військовослужбовців та учасників бойових дій, які отримали тяжкі й комбіновані травми.',
+      'У нашому відділенні проходять реабілітацію військові з подвійними та потрійними ампутаціями, травмами голови, очей і хребта, а також ті, хто пережив полон і катування.',
+      'Реабілітація — складний період життя. І саме цей період ми проживаємо разом із військовими.',
+      'Ми разом долаємо труднощі, радіємо успіхам, підтримуємо одне одного у складні моменти й допомагаємо знаходити сили рухатися далі.',
+      'Під час реабілітації наші захисники заново навчаються ходити, опановують протези, повертаються до повсякденних справ і відкривають нові можливості. Навіть навчаються малювати за допомогою протезів.',
+      'Мужність, цілеспрямованість, сила волі та духу наших захисників дивують і надихають. Їхній приклад свідчить про те, що Україна є і буде.',
+    ],
+    quote: 'Пишаюся тим, що можу бути дотичною до процесу відновлення сильних.',
+    facebook: 'Тетяна Марініна у Facebook',
+  },
+  en: {
+    title: 'About us',
+    leaderHeading: 'Head of the organisation',
+    name: 'Tetiana Marinina',
+    role: 'Head of the NGO “All-Ukrainian Association of Trauma-Focused Practice Psychologists”',
+    bio: 'Clinical psychologist and psychotherapist; an officer in the post-acute and long-term rehabilitation unit of the National Military Medical Clinical Center “Main Military Clinical Hospital”.',
+    workHeading: 'About my work',
+    paragraphs: [
+      'As part of a multidisciplinary team of highly qualified rehabilitation specialists, I help restore the mental health of service members and combat participants who have suffered severe and combined injuries.',
+      'Our unit provides rehabilitation for service members with double and triple amputations, injuries to the head, eyes and spine, and for those who have survived captivity and torture.',
+      'Rehabilitation is a difficult period of life, and it is this period that we live through together with our soldiers.',
+      'Together we overcome difficulties, celebrate successes, support one another in hard moments and help each other find the strength to keep going.',
+      'During rehabilitation, our defenders learn to walk again, master their prostheses, return to everyday life and discover new possibilities. Some even learn to paint with the help of prostheses.',
+      'The courage, determination and strength of will and spirit of our defenders amaze and inspire us. Their example shows that Ukraine is, and will be.',
+    ],
+    quote: 'I am proud to play a part in the recovery of the strong.',
+    facebook: 'Tetiana Marinina on Facebook',
+  },
+} as const
+const t = copy[locale]
+---
+
+<div class="about-hero">
+  <div class="shell section">
+    <h1>{t.title}</h1>
+    <section class="about-intro organization-leader" aria-labelledby="organization-leader-title">
+      <h2 id="organization-leader-title">{t.leaderHeading}</h2>
+      <h3>{t.name}</h3>
+      <p>{t.role}</p>
+      <p>{t.bio}</p>
+    </section>
+  </div>
+  <picture class="about-art">
+    <source
+      media="(max-width: 900px)"
+      srcset="/images/about-roots-support-mobile.webp"
+      type="image/webp"
+      width="780"
+      height="571"
+    />
+    <img src="/images/about-roots-support.webp" width="1600" height="640" alt="" aria-hidden="true" decoding="async" />
+  </picture>
+</div>
+<div class="shell section reading about-content">
+  <section class="text-section organization-leader" aria-labelledby="organization-work-title">
+    <h3 id="organization-work-title">{t.workHeading}</h3>
+    {t.paragraphs.map((text) => <p>{text}</p>)}
+    <blockquote class="notice">
+      <p>{t.quote}</p>
+    </blockquote>
+    <p>{t.name}</p>
+    <p>
+      <a class="text-link" href="https://www.facebook.com/tetana.marinina.475332" target="_blank" rel="noopener noreferrer">
+        {t.facebook}
+      </a>
+    </p>
+  </section>
+</div>
+
+<style>
+  .organization-leader h3 {
+    margin-block: 28px 16px;
+  }
+
+  .organization-leader blockquote p {
+    margin-block-end: 0;
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .about-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(380px, 40vw, 720px);
+    background: var(--background-color);
+  }
+
+  .about-hero h1 {
+    max-width: 36%;
+  }
+
+  .about-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    /* Keep the title on paper and dissolve the lower edge into the page. */
+    mask-image: linear-gradient(90deg, transparent 36%, black 56%), linear-gradient(black 80%, transparent);
+    mask-composite: intersect;
+  }
+
+  .about-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+  }
+
+  .about-content {
+    padding-block-start: 0;
+  }
+
+  @media (max-width: 900px) {
+    .about-hero {
+      min-height: 0;
+    }
+
+    .about-hero .section {
+      padding-block-end: 24px;
+    }
+
+    .about-hero h1 {
+      max-width: none;
+    }
+
+    .about-art {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 780 / 571;
+      mask-image: linear-gradient(transparent, black 14%, black 82%, transparent);
+    }
+
+    .about-art img {
+      height: auto;
+    }
+  }
+  .about-hero .section {
+    padding-block: clamp(36px, 4vw, 64px) 28px;
+  }
+
+  .about-intro {
+    max-width: min(40%, 32rem);
+    overflow-wrap: anywhere;
+  }
+
+  .about-intro h2 {
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    margin-block: 24px 12px;
+  }
+
+  .about-intro h3 {
+    margin-block: 12px;
+  }
+
+  .about-intro p {
+    color: var(--muted);
+    margin-block-end: 16px;
+  }
+
+  .about-content > .text-section {
+    margin-block-start: 12px;
+  }
+
+  .about-content > .text-section > h3:first-child {
+    margin-block-start: 0;
+  }
+
+  @media (max-width: 900px) {
+    .about-intro {
+      max-width: 57ch;
+    }
+  }
+</style>

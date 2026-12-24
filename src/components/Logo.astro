@@ -1,14 +1,20 @@
 ---
+import { routePath, type Locale } from '../i18n/config'
+import { ui } from '../i18n/ui'
+import LocalizedLink from './LocalizedLink.astro'
+
 interface Props {
   loading?: 'eager' | 'lazy'
+  locale?: Locale
 }
-const { loading = 'eager' } = Astro.props
+const { loading = 'eager', locale = 'uk' } = Astro.props
+const strings = ui[locale]
 ---
 
 <div class="organization-brand">
-<a href="/" class="brand" aria-label="ГО «Всеукраїнська асоціація психологів травмафокусованої практики» — головна">
+<a href={routePath(locale, 'home')} class="brand" aria-label={strings.logoLabel}>
   <img src="/brand/logo-original.jpg" width="1536" height="1536" alt="" loading={loading} decoding="async" />
-  <span><strong>ГО «Всеукраїнська асоціація<br class="organization-break" /> психологів травмафокусованої практики»</strong></span>
+  <span><strong>{strings.orgName[0]}<br class="organization-break" /> {strings.orgName[1]}</strong></span>
 </a>
-<a class="statut-link" href="/statut">Статут</a>
+<LocalizedLink class="statut-link" route="statut" locale={locale} />
 </div>

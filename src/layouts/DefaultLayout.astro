@@ -8,7 +8,20 @@ import Footer from '@components/Footer.astro'
 import '../styles/foundation.css'
 import '../styles/approved-identity.css'
 import '../styles/watercolor-frame.css'
+import '../styles/section-spacing.css'
 import type { ImageMetadata } from 'astro'
+import {
+  alternatesFor,
+  defaultLocale,
+  htmlLang,
+  localeFromPath,
+  locales,
+  ogLocale,
+  routeKeyFromPath,
+  withSlash,
+  type Locale,
+} from '../i18n/config'
+import { ui } from '../i18n/ui'
 
 interface Props {
   /**
@@ -42,11 +55,26 @@ interface Props {
   useTitleTemplate?: boolean
   allowYouTube?: boolean
   allowYouTubeThumbnails?: boolean
+  /**
+   * Page language. Derived from the URL (/en/ prefix) when omitted.
+   */
+  locale?: Locale
+  /**
+   * Real counterpart paths by locale (including this page). Pass for content pages
+   * with translated slugs. Derived from the route map for static pages when omitted.
+   * The language switch and hreflang appear only when at least two languages exist.
+   */
+  alternates?: Partial<Record<Locale, string>>
 }
 
+const locale: Locale = Astro.props.locale ?? localeFromPath(Astro.url.pathname)
+const strings = ui[locale]
+const alternates = Astro.props.alternates ?? alternatesFor(routeKeyFromPath(Astro.url.pathname))
+const paired = locales.filter((code) => alternates[code]).length > 1
+
 const {
-  title = themeConfig.seo.title,
-  description = themeConfig.seo.description ?? '',
+  title = strings.siteTitle,
+  description = strings.siteDescription,
   url = Astro.url.href,
   image = themeConfig.seo.image ?? null,
   author = themeConfig.seo.author ?? '',
@@ -60,9 +88,31 @@ const {
 // If image is an ImageMetadata object, use its src, otherwise treat as string path
 const imagePath = image ? (typeof image === 'string' ? image : image.src) : null
 const imageUrl = imagePath ? new URL(imagePath, Astro.site).href : undefined
+
+// hreflang only for pages whose counterpart really exists; the current page uses its own canonical URL.
+const alternateLinks = paired
+  ? [
+      ...locales
+        .filter((code) => alternates[code])
+        .map((code) => ({
+          rel: 'alternate',
+          hreflang: htmlLang[code],
+          href: code === locale ? url : new URL(withSlash(alternates[code]!), Astro.site).href,
+        })),
+      ...(alternates[defaultLocale]
+        ? [
+            {
+              rel: 'alternate',
+              hreflang: 'x-default',
+              href: defaultLocale === locale ? url : new URL(withSlash(alternates[defaultLocale]!), Astro.site).href,
+            },
+          ]
+        : []),
+    ]
+  : []
 ---
 
-<html lang="uk" dir="ltr">
+<html lang={htmlLang[locale]} dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -83,8 +133,8 @@ const imageUrl = imagePath ? new URL(imagePath, Astro.site).href : undefined
       noindex={true}
       nofollow={true}
       title={title}
-      titleTemplate={useTitleTemplate ? `%s - ${themeConfig.seo.title}` : undefined}
-      titleDefault={themeConfig.seo.title}
+      titleTemplate={useTitleTemplate ? `%s - ${strings.siteTitle}` : undefined}
+      titleDefault={strings.siteTitle}
       description={description}
       canonical={url}
       openGraph={imageUrl
@@ -97,7 +147,7 @@ const imageUrl = imagePath ? new URL(imagePath, Astro.site).href : undefined
             },
             optional: {
               description: description,
-              locale: 'uk_UA',
+              locale: ogLocale[locale],
             },
           }
         : undefined}
@@ -110,6 +160,7 @@ const imageUrl = imagePath ? new URL(imagePath, Astro.site).href : undefined
           }
         : undefined}
       extend={{
+        link: alternateLinks,
         meta: [
           {
             name: 'author',
@@ -120,11 +171,11 @@ const imageUrl = imagePath ? new URL(imagePath, Astro.site).href : undefined
     />
   </head>
   <body>
-    <Header />
+    <Header locale={locale} alternates={paired ? alternates : {}} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
     <div class="watercolor-frame watercolor-frame-left" aria-hidden="true"></div>
     <div class="watercolor-frame watercolor-frame-right" aria-hidden="true"></div>
     <style lang="scss" is:global>

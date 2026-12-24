@@ -12,8 +12,10 @@ interface Props {
   image?: string
   youtubeUrl?: string
   compactMedia?: boolean
+  /** Label of the demo tag; the default is the Ukrainian original. */
+  demoLabel?: string
 }
-const { title, description, href, category, meta, demo = true, index = 0, image, youtubeUrl, compactMedia = false } = Astro.props
+const { title, description, href, category, meta, demo = true, index = 0, image, youtubeUrl, compactMedia = false, demoLabel = 'Демо' } = Astro.props
 const thumbnail = !image && youtubeUrl ? youtubeThumbnail(youtubeUrl) : undefined
 ---
 
@@ -23,7 +25,7 @@ const thumbnail = !image && youtubeUrl ? youtubeThumbnail(youtubeUrl) : undefine
     {thumbnail && <img class="youtube-thumbnail" data-youtube-thumbnail src={thumbnail} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="360" />}
   </div>}
   <div class="card-copy">
-    <div class="card-meta">{category && <span>{category}</span>}{demo && <span class="demo-tag">Демо</span>}</div><h3>
+    <div class="card-meta">{category && <span>{category}</span>}{demo && <span class="demo-tag">{demoLabel}</span>}</div><h3>
       {
         href ? (
           <a href={href}>

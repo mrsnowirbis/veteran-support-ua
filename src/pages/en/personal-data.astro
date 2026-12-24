@@ -1,0 +1,48 @@
+---
+import EnglishInfoPage from '../../components/EnglishInfoPage.astro'
+import { routePath } from '../../i18n/config'
+
+// English rendering of the current Ukrainian page (src/pages/personal-data.astro). Keep both in step:
+// no legal claim, retention period or right may appear here that the Ukrainian text does not state.
+const sections = [
+  [
+    'Who processes the data',
+    'The NGO “All-Ukrainian Association of Trauma-Focused Practice Psychologists” is responsible for the website’s materials. Personal data must be processed in accordance with the legislation of Ukraine and only where there is a lawful basis.',
+  ],
+  [
+    'Why the data is needed',
+    'Names, photos, videos and personal stories may be used to prepare and publish approved materials about the organisation’s work. Only the information necessary for a defined purpose should be collected. The data is not intended for sale or advertising profiling.',
+  ],
+  [
+    'Requests for help',
+    'The electronic request form does not accept data at the moment. Before it is launched, the purpose and legal basis of processing, who may have access, retention periods and how users can exercise their rights will be defined separately.',
+  ],
+  [
+    'Sensitive information',
+    'Do not send medical documents, diagnoses, identity documents or other sensitive information through the public website. Health data requires special protection and may be processed only under the conditions set by law.',
+  ],
+  [
+    'Protection and storage',
+    'Access to non-public information must be limited to the people who need it for their work. Data should be kept no longer than needed for the defined purpose, unless the law sets another period. Data may be shared only on a lawful basis, including to operate the necessary services.',
+  ],
+  [
+    'Your rights',
+    'You have the right to know what personal data about you is being processed, to access it, to demand correction or deletion in the cases defined by law, to object to processing and to withdraw consent. If a piece of material concerns you, you may ask the organisation to clarify, anonymise or remove it. To protect your rights, you may contact the Ukrainian Parliament Commissioner for Human Rights or the court.',
+  ],
+] as const
+---
+
+<EnglishInfoPage
+  title="Personal data processing"
+  description="How we treat personal data and protect people’s rights."
+  art="personalData"
+  legal
+  notice="Draft text awaiting the organisation’s approval."
+  sections={sections}
+>
+  <p>
+    Learn more: <a href="https://zakon.rada.gov.ua/laws/show/2297-17#Text" hreflang="uk">Law of Ukraine “On Personal Data Protection”</a>
+    (in Ukrainian).
+  </p>
+  <p><a class="text-link" href={routePath('en', 'privacy')}>Privacy policy →</a></p>
+</EnglishInfoPage>

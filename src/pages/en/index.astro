@@ -1,0 +1,166 @@
+---
+import DefaultLayout from '../../layouts/DefaultLayout.astro'
+import SupportCTA from '../../components/SupportCTA.astro'
+import SupportIcon from '../../components/SupportIcon.astro'
+import HeroArtwork from '../../components/HeroArtwork.astro'
+import ContentCard from '../../components/ContentCard.astro'
+import '../../styles/approved-home.css'
+import { linkTo, routePath } from '../../i18n/config'
+import { homeCopy, listingCopy } from '../../i18n/en-content'
+import { buildArticleView, homePairs } from '../../i18n/translations'
+import { ui } from '../../i18n/ui'
+import { loadTranslations } from '../../utils/translations'
+import { youtubeThumbnail } from '../../utils/youtube'
+
+// Collection-driven sections mirror the Ukrainian homepage (same order and limits) but list only real,
+// published English translations. A section without any translated entry is not rendered.
+const locale = 'en'
+const translations = await loadTranslations()
+const withView = (kind: 'recovery' | 'stories' | 'events', pair: (typeof translations)['recovery']['pairs'][number]) =>
+  ({ pair, view: buildArticleView(kind, pair.uk, pair.en) })
+const homeRecovery = homePairs('recovery', translations.recovery.ukVisible, translations.recovery.pairs).map((pair) => withView('recovery', pair))
+const homeStories = homePairs('stories', translations.stories.ukVisible, translations.stories.pairs).map((pair) => withView('stories', pair))
+const homeEvents = homePairs('events', translations.events.ukVisible, translations.events.pairs).map((pair) => withView('events', pair))
+// Media always comes from the Ukrainian original (the translation inherits it), as in the Ukrainian cards.
+const dataOf = (item: { pair: { uk: { data: unknown } } }) => item.pair.uk.data as { image?: string; video?: string; videos?: { url: string }[] }
+const hasYouTubeThumbnails =
+  homeRecovery.some((item) => !dataOf(item).image && Boolean(youtubeThumbnail(dataOf(item).video ?? ''))) ||
+  homeStories.some((item) => !dataOf(item).image && Boolean(youtubeThumbnail(dataOf(item).videos?.[0]?.url ?? '')))
+const mark = ui[locale].language
+const directions = [
+  { icon: 'heart', route: 'help', title: 'Psychological support', description: 'Psychological and medical-psychological rehabilitation.' },
+  { icon: 'plant', route: 'recovery', title: 'Recovery', description: 'Rehabilitation, adaptation and a return to active life' },
+  { icon: 'people', route: 'stories', title: 'Stories of the strong', description: 'Real people.\nReal stories.\nReal change.' },
+  { icon: 'education', route: 'education', title: 'Education and opportunities', description: 'Knowledge, skills and new opportunities after service' },
+] as const
+const help = linkTo(locale, 'help')
+---
+
+<DefaultLayout
+  title="Veteran Support — alongside you on the path to recovery"
+  description="A space of support for veterans and their families: recovery, education, stories and community."
+  useTitleTemplate={false}
+  allowYouTubeThumbnails={hasYouTubeThumbnails}
+>
+  <section class="approved-hero" aria-labelledby="hero-title">
+    <HeroArtwork locale={locale} />
+    <div class="shell approved-hero-content">
+      <div class="approved-hero-copy">
+        <h1 id="hero-title"><span>TIME WORKS</span><span>FOR THOSE</span><span class="hero-gold">WHO DON’T GIVE UP</span></h1>
+        <p class="approved-subtitle">Help for veterans and service members, support for their families,<br class="desktop-break" /> rehabilitation, education and a return<br class="desktop-break" /> to a fulfilling life.</p>
+        <div class="actions"><a class="button" href={help.href} hreflang={help.fallback ? 'uk' : undefined}><span aria-hidden="true">♥</span> Get help {help.fallback && <><span aria-hidden="true">({mark.ukrainianMark})</span><span class="sr-only"> ({mark.ukrainianHint})</span> </>}<span aria-hidden="true">→</span></a><a class="button button-outline" href={linkTo(locale, 'about').href}>Learn more</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="shell hero-services" aria-label="Areas of support">
+    <h2 class="sr-only">Areas of support</h2>
+    {
+      directions.map((item) => {
+        const link = linkTo(locale, item.route)
+        return (
+          <a class="hero-service" href={link.href} hreflang={link.fallback ? 'uk' : undefined}>
+            <SupportIcon name={item.icon} />
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              {link.fallback && (
+                <p class="ukrainian-note">
+                  <span aria-hidden="true">{mark.ukrainianMark} · </span>Page in Ukrainian
+                </p>
+              )}
+            </div>
+            <span class="service-arrow" aria-hidden="true">→</span>
+          </a>
+        )
+      })
+    }
+  </section>
+  <section class="shell mission" aria-labelledby="mission-title">
+    <h2 id="mission-title">Our mission</h2>
+    <p>To support service members, combat participants and their family members at every stage of recovery — from treatment to returning to society.</p>
+    <ul class="mission-directions"><li><SupportIcon name="people"/><span>Family support</span></li><li><SupportIcon name="plant"/><span>Rehabilitation<br/>and adaptation</span></li><li><SupportIcon name="book"/><span>Education<br/>and growth</span></li></ul>
+  </section>
+  {homeRecovery.length > 0 && <section class="section section-tint" aria-labelledby="recovery-title">
+    <div class="shell">
+      <div class="section-heading">
+        <div><p class="eyebrow">{homeCopy.recovery.eyebrow}</p><h2 id="recovery-title">{homeCopy.recovery.heading}</h2></div>
+        <a class="text-link" href={routePath('en', 'recovery')}>{homeCopy.recovery.all}</a>
+      </div>
+      <p class="demo-note">{homeCopy.recovery.note}</p>
+      <div class="card-grid">
+        {homeRecovery.map(({ pair, view }, index) => (
+          <ContentCard
+            title={view.title}
+            description={view.description}
+            category={view.category}
+            href={pair.enPath}
+            image={dataOf({ pair }).image}
+            youtubeUrl={dataOf({ pair }).video}
+            compactMedia={true}
+            demo={view.demo}
+            demoLabel={listingCopy.demoTag}
+            index={index}
+          />
+        ))}
+      </div>
+    </div>
+  </section>}
+  {homeStories.length > 0 && <section class="section shell" aria-labelledby="stories-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">{homeCopy.stories.eyebrow}</p><h2 id="stories-title">{homeCopy.stories.heading}</h2></div>
+      <a class="text-link" href={routePath('en', 'stories')}>{homeCopy.stories.all}</a>
+    </div>
+    <p class="demo-note">{homeCopy.stories.note}</p>
+    <div class="card-grid">
+      {homeStories.map(({ pair, view }, index) => (
+        <ContentCard
+          title={view.title}
+          description={view.description}
+          href={pair.enPath}
+          image={dataOf({ pair }).image}
+          youtubeUrl={dataOf({ pair }).videos?.[0]?.url}
+          compactMedia={true}
+          category={homeCopy.stories.category}
+          demo={view.demo}
+          demoLabel={listingCopy.demoTag}
+          index={index}
+        />
+      ))}
+    </div>
+  </section>}
+  {homeEvents.length > 0 && <section class="section shell events-home" aria-labelledby="latest-events-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">{homeCopy.events.eyebrow}</p><h2 id="latest-events-title">{homeCopy.events.heading}</h2></div>
+      <a class="text-link" href={routePath('en', 'events')}>{homeCopy.events.all}</a>
+    </div>
+    <div class="card-grid">
+      {homeEvents.map(({ pair, view }, index) => (
+        <ContentCard
+          title={view.title}
+          description={view.description}
+          href={pair.enPath}
+          image={dataOf({ pair }).image}
+          meta={view.cardMeta}
+          compactMedia={true}
+          demo={view.demo}
+          demoLabel={listingCopy.demoTag}
+          index={index}
+        />
+      ))}
+    </div>
+  </section>}
+  <SupportCTA locale={locale} />
+</DefaultLayout>
+
+<style>
+  .ukrainian-note {
+    font-size: 0.85rem;
+  }
+  .events-home :global(.content-card) { min-width: 0; overflow-wrap: anywhere; }
+  .events-home :global(.card-copy > p:not(.card-date)) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+</style>

@@ -1,9 +1,24 @@
 ---
 import { Image } from 'astro:assets'
+import type { Locale } from '../i18n/config'
 // Optimized from the approved original, preserved in src/assets/artwork.
 // The public WebP is loaded once; all text and UI remain separate HTML.
+interface Props {
+  locale?: Locale
+}
+const { locale = 'uk' } = Astro.props
+const text = {
+  uk: {
+    alt: 'Жінка в українському вбранні та лелека в гнізді, осяяні теплим світлом неба.',
+    caption: 'Олена Біла — «Дух Перемоги / Spirit of Victory», 2025',
+  },
+  en: {
+    alt: 'A woman in Ukrainian traditional dress and a stork on its nest, lit by the warm light of the sky.',
+    caption: 'Olena Bila — “Spirit of Victory”, 2025',
+  },
+}[locale]
 ---
 <figure class="hero-artwork">
- <Image src="/images/hero-spirit-of-victory.webp" alt="Жінка в українському вбранні та лелека в гнізді, осяяні теплим світлом неба." width={1672} height={941} loading="eager" fetchpriority="high" />
- <figcaption>Олена Біла — «Дух Перемоги / Spirit of Victory», 2025</figcaption>
+ <Image src="/images/hero-spirit-of-victory.webp" alt={text.alt} width={1672} height={941} loading="eager" fetchpriority="high" />
+ <figcaption>{text.caption}</figcaption>
 </figure>

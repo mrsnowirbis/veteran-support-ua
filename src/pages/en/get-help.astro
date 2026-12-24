@@ -1,0 +1,80 @@
+---
+import DefaultLayout from '../../layouts/DefaultLayout.astro'
+import EnglishHero from '../../components/EnglishHero.astro'
+import HeroDetails from '../../components/HeroDetails.astro'
+import { routePath } from '../../i18n/config'
+// The form below mirrors the disabled Ukrainian demonstration mockup: every control is disabled,
+// there is no action or method, and nothing can be submitted, sent or stored. Do not enable it here.
+---
+
+<DefaultLayout
+  title="Get help"
+  description="Planned areas of support and an explanation of how to make a request safely. Accepting requests has not started yet."
+>
+  <EnglishHero
+    title="Get help"
+    description="The first step is to learn about the support. You decide what you are ready to share."
+    art="help"
+  ><HeroDetails locale="en" kind="help" /></EnglishHero>
+  <div class="shell section help-grid" id="help-details">
+    <div>
+      <h2>What you will be able to ask for help with</h2>
+      <p>
+        Planned areas: psychological support, educational opportunities, taking part in the community and finding
+        information. The team still has to confirm that this help is available.
+      </p>
+      <h2>What happens next</h2>
+      <ol class="steps">
+        <li>You choose an area and a convenient way to be contacted.</li>
+        <li>After launch, the team will be able to process your request and clarify what you need.</li>
+        <li>Possible next steps are agreed with you. The response time has not been determined yet.</li>
+      </ol>
+      <h2>Minimum data</h2>
+      <p>Name, contact, city or region, category of help and a short message.</p>
+      <p class="notice">Do not send diagnoses, medical documents or other sensitive medical information.</p>
+    </div>
+    <section class="form-panel" aria-labelledby="form-title">
+      <span class="demo-tag">Demonstration mockup</span>
+      <h2 id="form-title">Future request form</h2>
+      <p id="form-status">
+        The form is disabled. Do not enter personal data: requests are not sent or stored.
+      </p>
+      <form aria-describedby="form-status" autocomplete="off">
+        <fieldset disabled>
+          <legend class="sr-only">Request details — unavailable in the demonstration version</legend>
+          <label for="help-name">Name</label><input id="help-name" name="name" type="text" maxlength="80" />
+          <label for="help-method">Contact method</label>
+          <select id="help-method" name="method">
+            <option>Choose a contact method</option>
+            <option>Phone</option>
+            <option>Email</option>
+            <option>Messenger</option>
+          </select>
+          <label for="help-contact">Contact</label>
+          <input id="help-contact" name="contact" type="text" aria-describedby="contact-hint" />
+          <p id="contact-hint" class="field-hint">A phone number, email address or your name in the chosen messenger.</p>
+          <label for="help-city">City / region</label><input id="help-city" name="city" type="text" maxlength="120" />
+          <label for="help-category">Request category</label>
+          <select id="help-category" name="category">
+            <option>Choose an area</option>
+            <option>Psychological support</option>
+            <option>Education and work</option>
+            <option>Events and community</option>
+            <option>Information support</option>
+          </select>
+          <label for="help-message">Short message</label>
+          <textarea id="help-message" name="message" rows="4" maxlength="500" aria-describedby="message-hint"></textarea>
+          <p id="message-hint" class="field-hint">Up to 500 characters. No medical details.</p>
+          <label class="checkbox-label" for="help-consent"
+            ><input id="help-consent" name="consent" type="checkbox" />Consent to the processing of the data provided</label
+          >
+        </fieldset>
+        <p class="field-hint">
+          Terms: <a href={routePath('en', 'personalData')}>personal data processing</a> ·
+          <a href={routePath('en', 'privacy')}>privacy</a>. Both documents are still drafts.
+        </p>
+        <button class="button" type="submit" disabled>Submitting is not available yet</button>
+      </form>
+    </section>
+  </div>
+</DefaultLayout>

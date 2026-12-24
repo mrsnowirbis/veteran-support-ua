@@ -1,42 +1,46 @@
 ---
 import Logo from './Logo.astro'
-const nav = [
-  ['Про нас', '/pro-nas'],
-  ['Відновлення', '/vidnovlennia'],
-  ['Історії', '/istorii'],
-  ['Кінотерапія', '/kinoterapiia'],
-  ['Освіта', '/osvita'],
-  ['Події', '/podii'],
-]
+import LocalizedLink from './LocalizedLink.astro'
+import type { Locale } from '../i18n/config'
+import { ui } from '../i18n/ui'
+
+interface Props {
+  locale?: Locale
+}
+const { locale = 'uk' } = Astro.props
+const t = ui[locale]
 ---
 
 <footer class="site-footer">
   <div class="shell footer-grid">
     <div>
-      <Logo loading="lazy" /><p class="muted">Підтримка, повага та простір<br />для власного шляху відновлення.</p><span
-        class="demo-tag">Попередня версія сайту</span>
+      <Logo loading="lazy" locale={locale} /><p class="muted">{t.footer.tagline[0]}<br />{t.footer.tagline[1]}</p><span
+        class="demo-tag">{t.footer.draftTag}</span>
     </div>
-    <nav aria-label="Розділи сайту">
-      <h2>Дізнатися більше</h2><ul>
+    <nav aria-label={t.footer.sectionsLabel}>
+      <h2>{t.footer.moreHeading}</h2><ul>
         {
-          nav.map(([label, href]) => (
+          t.footerMore.map((key) => (
             <li>
-              <a href={href}>{label}</a>
+              <LocalizedLink route={key} locale={locale} />
             </li>
           ))
         }
       </ul>
     </nav>
-    <nav aria-label="Допомога та участь">
-      <h2>Бути поруч</h2><ul>
-        <li><a href="/otrymaty-dopomohu">Отримати допомогу</a></li><li>
-          <a href="/volonterstvo">Стати волонтером</a>
-        </li><li><a href="/pidtrymaty">Як допомогти</a></li><li><a href="/kontakty">Контакти</a></li>
-      </ul><p class="muted">Контакти уточнюються.<br />Звернення ще не приймаються.</p>
+    <nav aria-label={t.footer.helpLabel}>
+      <h2>{t.footer.helpHeading}</h2><ul>
+        {
+          t.footerHelp.map((key) => (
+            <li>
+              <LocalizedLink route={key} locale={locale} />
+            </li>
+          ))
+        }
+      </ul><p class="muted">{t.footer.contactsNote[0]}<br />{t.footer.contactsNote[1]}</p>
     </nav>
   </div>
   <div class="shell footer-bottom">
-    <p>З повагою до кожного та кожної.</p><a href="/privacy">Політика конфіденційності</a><a href="/personal-data"
-      >Обробка персональних даних</a>
+    <p>{t.footer.closing}</p><LocalizedLink route="privacy" locale={locale} /><LocalizedLink route="personalData" locale={locale} />
   </div>
 </footer>

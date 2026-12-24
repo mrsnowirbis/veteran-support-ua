@@ -1,6 +1,7 @@
 ---
 import DefaultLayout from '../layouts/DefaultLayout.astro'
 import PageIntro from '../components/PageIntro.astro'
+import HeroDetails from '../components/HeroDetails.astro'
 const sections = [
   [
     'Напрями участі',
@@ -15,7 +16,7 @@ const sections = [
 
 <DefaultLayout title="Стати волонтером" description="Ваш час і навички можуть стати підтримкою для інших.">
   <div class="volunteer-hero">
-    <PageIntro title="Стати волонтером" description="Ваш час і навички можуть стати підтримкою для інших." />
+    <PageIntro title="Стати волонтером" description="Ваш час і навички можуть стати підтримкою для інших." ><HeroDetails locale="uk" kind="volunteer" /></PageIntro>
     <picture class="volunteer-art">
       <source
         media="(max-width: 900px)"
@@ -27,7 +28,7 @@ const sections = [
       <img src="/images/volunteer-bridge-together.webp" width="1600" height="640" alt="" aria-hidden="true" decoding="async" />
     </picture>
   </div><div
-    class="shell section reading"
+    class="shell section reading" id="volunteer-details"
   >
     <p class="notice">Попередній зміст: тексти та фактичні відомості ще потребують погодження командою.</p>{
       sections.map(([heading, text]) => (

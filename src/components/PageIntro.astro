@@ -3,14 +3,17 @@ interface Props {
   title: string
   description: string
   eyebrow?: string
+  /** Defaults are the Ukrainian originals; English pages pass their own. */
+  homeHref?: string
+  homeLabel?: string
 }
-const { title, description, eyebrow = 'Підтримка ветеранів' } = Astro.props
+const { title, description, eyebrow = 'Підтримка ветеранів', homeHref = '/', homeLabel = 'Головна' } = Astro.props
 ---
 
 <section class="page-intro">
   <div class="shell">
-    <a class="back-link" href="/">Головна <span aria-hidden="true">/</span></a><p class="eyebrow">{eyebrow}</p><h1>
+    <a class="back-link" href={homeHref}>{homeLabel} <span aria-hidden="true">/</span></a><p class="eyebrow">{eyebrow}</p><h1>
       {title}
-    </h1><p class="lead">{description}</p>
+    </h1><p class="lead">{description}</p><slot />
   </div>
 </section>

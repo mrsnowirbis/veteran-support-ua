@@ -1,7 +1,35 @@
+---
+import { linkTo, type Locale } from '../i18n/config'
+import { ui } from '../i18n/ui'
+
+interface Props {
+  locale?: Locale
+}
+const { locale = 'uk' } = Astro.props
+const text = {
+  uk: {
+    eyebrow: 'Перший крок — у вашому темпі',
+    heading: 'Потрібна підтримка?',
+    body: 'Дізнайтеся про напрями допомоги та майбутній порядок звернення.',
+    button: 'Звернутися',
+  },
+  en: {
+    eyebrow: 'The first step, at your own pace',
+    heading: 'Need support?',
+    body: 'Learn about the kinds of help available and how requests will be handled in the future.',
+    button: 'Get in touch',
+  },
+}[locale]
+const link = linkTo(locale, 'help')
+const ukrainian = link.fallback && locale !== 'uk'
+---
+
 <section class="support-cta shell">
   <div>
-    <p class="eyebrow">Перший крок — у вашому темпі</p><h2>Потрібна підтримка?</h2><p>
-      Дізнайтеся про напрями допомоги та майбутній порядок звернення.
+    <p class="eyebrow">{text.eyebrow}</p><h2>{text.heading}</h2><p>
+      {text.body}
     </p>
-  </div><a class="button" href="/otrymaty-dopomohu">Звернутися <span aria-hidden="true">↗</span></a>
+  </div><a class="button" href={link.href} hreflang={ukrainian ? 'uk' : undefined}
+    >{text.button}{ukrainian && <><span aria-hidden="true"> ({ui[locale].language.ukrainianMark})</span><span class="sr-only"> ({ui[locale].language.ukrainianHint})</span></>} <span aria-hidden="true">↗</span></a
+  >
 </section>

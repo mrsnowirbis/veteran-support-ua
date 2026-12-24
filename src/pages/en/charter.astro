@@ -1,0 +1,16 @@
+---
+import EnglishInfoPage from '../../components/EnglishInfoPage.astro'
+import { routePath } from '../../i18n/config'
+// TODO: connect the verified official charter file once the organization supplies it.
+// No charter text is translated or invented here; the Ukrainian page has none either.
+---
+
+<EnglishInfoPage
+  title="Charter"
+  pageTitle="Organisation charter"
+  description="Charter of the NGO “All-Ukrainian Association of Trauma-Focused Practice Psychologists”. The document is being prepared for publication."
+  art="charter"
+  notice="The official document has not been connected yet. A link to the verified file will appear once the organisation provides it."
+>
+  <a class="text-link" href={routePath('en', 'about')}>About us →</a>
+</EnglishInfoPage>

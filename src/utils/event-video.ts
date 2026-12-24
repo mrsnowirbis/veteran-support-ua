@@ -1,6 +1,15 @@
 import { parseDocument, DomUtils, ElementType } from 'htmlparser2'
 import { youtubeId } from './youtube.ts'
 
+/**
+ * The one approved event with an embedded player (the Ukrainian page keeps its own identical constants;
+ * a test guards that the two stay equal). English pages reuse these values for the translated article.
+ */
+export const roundTableEvent = {
+  id: 'rosiisko-ukrainska-viina-noetychnyi-vybir',
+  videoUrl: 'https://www.youtube.com/watch?v=kkHb6059XpE',
+} as const
+
 /** Locate a semantic link, never its editable label or serialized Markdown HTML. */
 export function splitEventVideoContent(html: string, videoUrl: string): [string, string] {
   // htmlparser2 is already used by sanitize-html. Both fragments still pass

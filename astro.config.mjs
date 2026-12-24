@@ -37,7 +37,8 @@ const viteConfig = {
 // https://astro.build/config
 export default defineConfig({
   compressHTML: true,
-  site: 'https://example.invalid',
+  // The verified primary domain is the default for all production builds.
+  site: process.env.SITE_URL || 'https://xn--80aaco6a0as7a0f1cbd.org',
   integrations: [icon(), sitemap()],
   build: { inlineStylesheets: 'never' },
   vite: viteConfig,

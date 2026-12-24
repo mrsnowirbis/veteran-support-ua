@@ -1,7 +1,8 @@
 ---
 import { youtubeId } from '../utils/youtube'
-interface Props { url: string; title: string }
-const { url, title } = Astro.props
+/** `linkLabel` localises the text of the watch link; the default is the Ukrainian original. */
+interface Props { url: string; title: string; linkLabel?: string }
+const { url, title, linkLabel = 'Переглянути на YouTube' } = Astro.props
 const id = youtubeId(url)
 ---
 {id && <div class="youtube-video">
@@ -16,7 +17,7 @@ const id = youtubeId(url)
       allowfullscreen
     ></iframe>
   </div>
-  <p><a href={`https://www.youtube.com/watch?v=${id}`} rel="noopener noreferrer">Переглянути на YouTube — {title}</a></p>
+  <p><a href={`https://www.youtube.com/watch?v=${id}`} rel="noopener noreferrer">{linkLabel} — {title}</a></p>
 </div>}
 <style>
   .youtube-video { display: block; }

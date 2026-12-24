@@ -1,6 +1,7 @@
 ---
 import DefaultLayout from '../layouts/DefaultLayout.astro'
 import PageIntro from '../components/PageIntro.astro'
+import HeroDetails from '../components/HeroDetails.astro'
 ---
 
 <DefaultLayout
@@ -11,7 +12,7 @@ import PageIntro from '../components/PageIntro.astro'
     <PageIntro
       title="Отримати допомогу"
       description="Перший крок — дізнатися про підтримку. Ви самі обираєте, чим готові поділитися."
-    />
+    ><HeroDetails locale="uk" kind="help" /></PageIntro>
     <picture class="get-help-art">
       <source
         media="(max-width: 900px)"
@@ -23,7 +24,7 @@ import PageIntro from '../components/PageIntro.astro'
       <img src="/images/get-help-warm-welcome.webp" width="1600" height="640" alt="" aria-hidden="true" decoding="async" />
     </picture>
   </div>
-  <div class="shell section help-grid">
+  <div class="shell section help-grid" id="help-details">
     <div>
       <h2>З чим можна буде звернутися</h2><p>
         Заплановані напрями: психологічна підтримка, освітні можливості, участь у спільноті та пошук інформації.

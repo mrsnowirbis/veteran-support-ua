@@ -1,0 +1,49 @@
+---
+import { linkTo, type Locale, type RouteKey } from '../i18n/config'
+import { ui } from '../i18n/ui'
+
+interface Props {
+  route: RouteKey
+  locale: Locale
+  label?: string
+  current?: boolean
+  class?: string
+}
+const { route, locale, label, current = false, class: className } = Astro.props
+const { href, fallback } = linkTo(locale, route)
+const strings = ui[locale]
+const text = label ?? strings.routes[route]
+// A link from an English page to a page that exists only in Ukrainian is marked as Ukrainian.
+const ukrainian = fallback && locale !== 'uk'
+---
+
+<a
+  href={href}
+  class={className}
+  aria-current={current ? 'page' : undefined}
+  hreflang={ukrainian ? 'uk' : undefined}
+>
+  <slot>{text}</slot>
+  {
+    ukrainian && (
+      <>
+        <span class="ukrainian-mark" aria-hidden="true">
+          {strings.language.ukrainianMark}
+        </span>
+        <span class="sr-only"> ({strings.language.ukrainianHint})</span>
+      </>
+    )
+  }
+</a>
+
+<style>
+  .ukrainian-mark {
+    margin-inline-start: 0.35em;
+    padding: 0 0.3em;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 0.7em;
+    line-height: 1.4;
+    vertical-align: middle;
+  }
+</style>

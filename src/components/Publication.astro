@@ -6,6 +6,7 @@ import SafeContent from './SafeContent.astro'
 import YouTubeVideo from './YouTubeVideo.astro'
 import { youtubeId } from '../utils/youtube'
 import { dateLabel, dateTimeLabel, isExpired, visibleContent, localMedia } from '../utils/content'
+import { alternatesForUkrainian } from '../utils/translations'
 interface Props { entry: CollectionEntry<'events' | 'stories' | 'recovery' | 'films' | 'education'>; allowYouTube?: boolean }
 const { entry, allowYouTube = false } = Astro.props
 const { Content } = await render(entry)
@@ -18,8 +19,10 @@ const imageAlt = entry.collection === 'events' ? entry.data.imageAlt ?? '' : ''
 const related = entry.collection === 'stories'
   ? (await Promise.all(entry.data.relatedMaterials.map((ref) => getEntry(ref)))).filter((item) => item && visibleContent(item)) : []
 const recoveryYouTube = entry.collection === 'recovery' && entry.data.video && youtubeId(entry.data.video)
+// Language switch and hreflang only when a real, published English version of this exact entry exists.
+const alternates = await alternatesForUkrainian(entry.collection, entry.id)
 ---
-<DefaultLayout title={data.title} description={`${data.title}. ${description}`} image={image} type="article" allowYouTube={allowYouTube || Boolean(recoveryYouTube) || ((entry.collection === 'films' || entry.collection === 'stories') && entry.data.videos.length > 0)}>
+<DefaultLayout title={data.title} description={`${data.title}. ${description}`} image={image} type="article" alternates={alternates} allowYouTube={allowYouTube || Boolean(recoveryYouTube) || ((entry.collection === 'films' || entry.collection === 'stories') && entry.data.videos.length > 0)}>
   <article class="shell reading section publication">
     <a class="back-link" href={'/' + section}>← {label}</a>
     <h1>{data.title}</h1>

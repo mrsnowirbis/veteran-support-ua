@@ -272,7 +272,7 @@ export function buildArticleView(
     credits,
   }
 
-  const published = en.publishedDate ?? uk.publishedDate
+  const published = uk.publishedDate
   if (published) view.published = { iso: published.toISOString(), label: dateLabelEn(published) }
   const image = uk.image ?? uk.poster
   if (image) view.image = image
@@ -280,7 +280,7 @@ export function buildArticleView(
   if (kind === 'recovery') {
     view.category = en.category
     facts.push([en.category, en.author].filter(Boolean).join(' · '))
-    if (en.updatedDate ?? uk.updatedDate) facts.push('Updated: ' + dateLabelEn((en.updatedDate ?? uk.updatedDate) as Date))
+    if (uk.updatedDate) facts.push('Updated: ' + dateLabelEn(uk.updatedDate))
     if (uk.video) videos.push({ href: uk.video, label: 'Video', title: view.title, embed: Boolean(youtubeId(uk.video)) })
     if (uk.audio) links.push({ label: 'Audio material', href: uk.audio })
     if (uk.externalUrl) links.push({ label: 'Source website', href: uk.externalUrl })

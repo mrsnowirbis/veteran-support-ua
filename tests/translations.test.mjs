@@ -364,3 +364,13 @@ test('the English round-table header path follows the real English URL when that
     assert.ok(headers.includes(`/en/events/${slug}/*`), `add a header rule for /en/events/${slug}/*`)
   }
 })
+
+test('English publication and update dates come from the Ukrainian original, not duplicate fields', () => {
+  const original = uk('original', { publishedDate: new Date('2026-12-24'), updatedDate: new Date('2026-12-25'), category: 'Психоедукація' })
+  const translated = en('translation', 'original', { title: 'Title', category: 'Psychoeducation', publishedDate: new Date('1904-02-20'), updatedDate: new Date('1904-02-20') })
+  const view = buildArticleView('recovery', original, translated)
+  assert.equal(view.published.iso, '2026-12-24T00:00:00.000Z')
+  assert.ok(view.facts.includes('Updated: 25 December 2026'))
+  const fresh = buildArticleView('recovery', original, en('new', 'original', { title: 'New', category: 'Psychoeducation' }))
+  assert.deepEqual(fresh.published, view.published)
+})

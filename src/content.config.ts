@@ -114,6 +114,7 @@ const events = collection(
 // its Ukrainian original with `translationOf` (the exact Ukrainian entry id). Only text is translated;
 // dates, media, URLs, years and deadlines are inherited from the original (see src/i18n/translations.ts).
 // Pairing is validated at build time by src/utils/translations.ts.
+// Optional English date fields are kept for compatibility with existing Markdown; the original supplies dates.
 const enCollection = <T extends z.ZodRawShape>(name: string, schema: z.ZodObject<T>) =>
   defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/en/' + name }), schema })
 const pair = { translationOf: text, slug: slug.optional() }
@@ -125,7 +126,7 @@ const enRecovery = enCollection(
     ...pair,
     description: text,
     category: z.enum(recoveryCategoriesEn),
-    publishedDate: z.coerce.date(),
+    publishedDate: z.coerce.date().optional(),
     updatedDate: z.coerce.date().optional(),
     author: text,
     ...state,
@@ -138,7 +139,7 @@ const enStories = enCollection(
     ...pair,
     excerpt: text,
     source: text.optional(),
-    publishedDate: z.coerce.date(),
+    publishedDate: z.coerce.date().optional(),
     ...state,
   }),
 )
@@ -166,7 +167,7 @@ const enEducation = enCollection(
     description: text,
     category: z.enum(educationCategoriesEn),
     provider: text.optional(),
-    publishedDate: z.coerce.date(),
+    publishedDate: z.coerce.date().optional(),
     ...state,
   }),
 )

@@ -1,0 +1,86 @@
+---
+import SupportIcon from './SupportIcon.astro'
+import type { Locale } from '../i18n/config'
+
+interface Props {
+  locale: Locale
+  kind: 'volunteer' | 'help' | 'recovery' | 'education' | 'stories' | 'films' | 'events'
+  categories?: readonly string[]
+}
+const { locale, kind, categories = [] } = Astro.props
+const uk = locale === 'uk'
+const volunteer = uk ? [
+  ['heart', 'Підтримка ветеранів', 'Спілкування та допомога'],
+  ['plant', 'Творчість', 'Майстерні та спільні заняття'],
+  ['people', 'Організація подій', 'Зустрічі та спільні ініціативи'],
+  ['book', 'Інформаційна підтримка', 'Робота з матеріалами'],
+] as const : [
+  ['heart', 'Veteran support', 'Companionship and practical help'],
+  ['plant', 'Creativity', 'Workshops and shared activities'],
+  ['people', 'Organising events', 'Gatherings and shared initiatives'],
+  ['book', 'Information support', 'Working with resources'],
+] as const
+const help = uk ? [
+  ['heart', 'Психологічна підтримка'],
+  ['education', 'Освітні можливості'],
+  ['people', 'Участь у спільноті'],
+  ['book', 'Пошук інформації'],
+] as const : [
+  ['heart', 'Psychological support'],
+  ['education', 'Educational opportunities'],
+  ['people', 'Community participation'],
+  ['book', 'Finding information'],
+] as const
+---
+<div class="hero-details">
+  {(kind === 'recovery' || kind === 'education') && (
+    <nav class="chips hero-category-links" aria-label={uk ? 'Категорії' : 'Categories'}>
+      {categories.map((name, i) => <a href={'#category-' + i}>{name}</a>)}
+    </nav>
+  )}
+  {kind === 'volunteer' && (
+    <>
+      <p class="hero-detail-label">{uk ? 'Можливі напрями участі' : 'Ways you could contribute'}</p>
+      <ul class="hero-detail-grid">
+        {volunteer.map(([icon, title, description]) => <li><SupportIcon name={icon}/><div><strong>{title}</strong><span>{description}</span></div></li>)}
+      </ul>
+      <a class="button hero-detail-button" href="#volunteer-details">{uk ? 'Дізнатися, як долучитися' : 'Find out how to get involved'} →</a>
+    </>
+  )}
+  {kind === 'help' && (
+    <>
+      <p class="hero-detail-label">{uk ? 'Заплановані напрями підтримки' : 'Planned areas of support'}</p>
+      <ul class="hero-detail-grid">
+        {help.map(([icon, title]) => <li><SupportIcon name={icon}/><strong>{title}</strong></li>)}
+      </ul>
+      <a class="text-link" href="#help-details">{uk ? 'Докладніше про допомогу' : 'Learn more about support'} →</a>
+    </>
+  )}
+  {kind === 'stories' && <><p class="hero-detail-phrase">{uk ? 'Кожен шлях має значення.' : 'Every journey matters.'}</p><a class="text-link" href="#section-materials">{uk ? 'Читати історії' : 'Read the stories'} →</a></>}
+  {kind === 'films' && <><p class="hero-detail-phrase">{uk ? 'Кіно як привід для роздумів, діалогу та кращого розуміння досвіду інших.' : 'Film as a starting point for reflection, conversation and understanding other people’s experiences.'}</p><a class="text-link" href="#section-materials">{uk ? 'Переглянути добірку' : 'Explore the films'} →</a></>}
+  {kind === 'events' && <a class="button hero-detail-button" href="#section-materials">{uk ? 'Переглянути події' : 'Explore our events'} →</a>}
+</div>
+
+<style>
+  .hero-details { max-width: 31rem; width: 38%; margin-block-start: 24px; padding-block-end: 8px; }
+  .hero-detail-label { margin: 0 0 12px; font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .hero-detail-grid { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+  .hero-detail-grid li { display: flex; gap: 10px; align-items: flex-start; min-width: 0; font-size: .88rem; line-height: 1.45; }
+  .hero-detail-grid :global(.support-icon) { flex: 0 0 30px; width: 30px; height: 30px; color: #17476b; }
+  .hero-detail-grid strong, .hero-detail-grid span { display: block; overflow-wrap: anywhere; }
+  .hero-detail-grid span { color: var(--muted); font-size: .8rem; margin-top: 3px; }
+  .hero-detail-phrase { color: var(--muted); margin-block: 0 12px; }
+  .hero-details .hero-category-links { margin-block: 0; gap: 8px; }
+  .hero-details .hero-category-links a { padding: 8px 12px; font-size: .8rem; }
+  .hero-detail-button { font-size: .84rem; max-width: 100%; white-space: normal; }
+  @media (min-width: 901px) and (max-width: 1250px) {
+    .hero-detail-grid { grid-template-columns: 1fr; gap: 10px; }
+    .hero-details { width: 39%; }
+  }
+  @media (max-width: 900px) {
+    .hero-details { width: 100%; max-width: 57ch; margin-block-start: 20px; }
+  }
+  @media (max-width: 380px) {
+    .hero-detail-grid { grid-template-columns: 1fr; }
+  }
+</style>

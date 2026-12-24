@@ -1,0 +1,32 @@
+/* Compact transition from illustrated section introductions to content.
+   Both locales; leave home, article pages and the CMS untouched. */
+main > .page-intro + .shell.section,
+main > .en-hero + .shell.section,
+main > :is(.contacts-hero, .get-help-hero, .help-hero, .volunteer-hero, .privacy-hero, .personal-data-hero) + .shell.section {
+  padding-block-start: clamp(12px, 1.4vw, 24px);
+}
+
+main > .page-intro + .shell.section > :is(.category-section, .text-section):first-child,
+main > .en-hero + .shell.section > :is(.category-section, .text-section):first-child {
+  margin-block-start: 0;
+}
+
+main > .page-intro + .shell.section > .chips,
+main > .en-hero + .shell.section > .chips {
+  margin-block-end: 24px;
+}
+
+main > .page-intro + .shell.section > .chips + .category-section,
+main > .en-hero + .shell.section > .chips + .category-section {
+  margin-block-start: 24px;
+}
+
+/* The artwork already fades to paper at the bottom. Reclaim a little of that
+   transparent space on wide screens, without resizing the illustration. */
+@media (min-width: 901px) {
+  main > .page-intro + .shell.section,
+  main > .en-hero:not(.en-hero-document) + .shell.section,
+  main > :is(.contacts-hero, .get-help-hero, .help-hero, .volunteer-hero) + .shell.section {
+    margin-block-start: -20px;
+  }
+}

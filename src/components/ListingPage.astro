@@ -1,6 +1,7 @@
 ---
 import DefaultLayout from '../layouts/DefaultLayout.astro'
 import PageIntro from './PageIntro.astro'
+import HeroDetails from './HeroDetails.astro'
 import ContentCard from './ContentCard.astro'
 import { parseDocument, DomUtils } from 'htmlparser2'
 import { youtubeThumbnail } from '../utils/youtube'
@@ -40,19 +41,11 @@ const hasYouTubeThumbnails =
 ---
 
 <DefaultLayout title={title} description={description} allowYouTubeThumbnails={hasYouTubeThumbnails}
-  ><PageIntro title={title} description={description} /><div class="shell section">
+  ><PageIntro title={title} description={description}><HeroDetails locale="uk" kind={kind} categories={categories} /></PageIntro><div class="shell section" id="section-materials">
     {data[kind].some((entry) => entry.data.demo) && <p class="notice">
       Записи з позначкою «Демо» або «Демонстраційна подія» є прикладами, а не реальними історіями, рекомендаціями або пропозиціями.
     </p>}
-    {
-      (kind === 'recovery' || kind === 'education') && (
-        <nav class="chips" aria-label="Категорії">
-          {categories.map((c, i) => (
-            <a href={'#category-' + i}>{c}</a>
-          ))}
-        </nav>
-      )
-    }
+
     {
       kind === 'recovery' &&
         categories.map((c, i) => (

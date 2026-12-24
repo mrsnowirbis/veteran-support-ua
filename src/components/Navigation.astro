@@ -1,44 +1,47 @@
 ---
 import Logo from './Logo.astro'
-const items = [
-  ['Головна', '/'],
-  ['Про нас', '/pro-nas'],
-  ['Відновлення', '/vidnovlennia'],
-  ['Історії', '/istorii'],
-  ['Події', '/podii/'],
-  ['Кінотерапія', '/kinoterapiia'],
-  ['Освіта', '/osvita'],
-  ['Волонтерство', '/volonterstvo'],
-  ['Контакти', '/kontakty'],
-]
+import LocalizedLink from './LocalizedLink.astro'
+import LanguageSwitch from './LanguageSwitch.astro'
+import { linkTo, type Locale, type RouteKey } from '../i18n/config'
+import { ui } from '../i18n/ui'
+
+interface Props {
+  locale?: Locale
+  alternates?: Partial<Record<Locale, string>>
+}
+const { locale = 'uk', alternates = {} } = Astro.props
+const strings = ui[locale]
+const helpLink = linkTo(locale, 'help')
+const helpInUkrainian = helpLink.fallback && locale !== 'uk'
 const current = Astro.url.pathname.replace(/\/$/, '') || '/'
-const isCurrent = (href: string) => {
-  const path = href.replace(/\/$/, '') || '/'
-  return current === path || (path !== '/' && current.startsWith(path + '/'))
+const isCurrent = (key: RouteKey) => {
+  const path = linkTo(locale, key).href.replace(/\/$/, '') || '/'
+  const root = '/' + (locale === 'uk' ? '' : locale)
+  // The home item of a locale matches only its own root.
+  if (path === root || path === '/') return current === path
+  return current === path || current.startsWith(path + '/')
 }
 ---
 
 <div class="shell navigation">
-  <Logo />
+  <Logo locale={locale} />
   <button class="responsive-toggle" aria-controls="mobile-navigation" aria-expanded="false" hidden
-    >Меню <span aria-hidden="true">☰</span></button
+    >{strings.menu} <span aria-hidden="true">☰</span></button
   >
-  <nav id="mobile-navigation" aria-label="Головна навігація">
+  <nav id="mobile-navigation" aria-label={strings.mainNavLabel}>
     <ul>
       {
-        items.map(([label, href]) => (
+        strings.navKeys.map((key) => (
           <li>
-            <a
-              href={href}
-              aria-current={isCurrent(href) ? 'page' : undefined}
-            >
-              {label}
-            </a>
+            <LocalizedLink route={key} locale={locale} current={isCurrent(key)} />
           </li>
         ))
       }
     </ul>
-    <a class="button button-small" href="/otrymaty-dopomohu">Отримати допомогу <span aria-hidden="true">→</span></a>
+    <LanguageSwitch locale={locale} alternates={alternates} />
+    <a class="button button-small" href={helpLink.href} hreflang={helpInUkrainian ? 'uk' : undefined}
+      >{strings.getHelpCta}{helpInUkrainian && <><span aria-hidden="true"> ({strings.language.ukrainianMark})</span><span class="sr-only"> ({strings.language.ukrainianHint})</span></>} <span aria-hidden="true">→</span></a
+    >
   </nav>
 </div>
 <script>

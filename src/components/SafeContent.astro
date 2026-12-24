@@ -1,6 +1,10 @@
 ---
 import sanitizeHtml from 'sanitize-html'
 import { localMedia } from '../utils/content'
+import { translateHref } from '../i18n/translations'
+// Optional table of known Ukrainian path -> English path (English articles only). Without it nothing changes.
+interface Props { linkMap?: Readonly<Record<string, string>> }
+const { linkMap } = Astro.props
 const html = await Astro.slots.render('default')
 const safeLink = (href = '') => localMedia(href) || /^https:\/\/[^\s\\]+$/i.test(href) || /^#[\w-]+$/.test(href)
 const clean = sanitizeHtml(html, {
@@ -10,7 +14,7 @@ const clean = sanitizeHtml(html, {
   allowProtocolRelative: false,
   transformTags: {
     h1: 'h2',
-    a: (_tag, attrs) => ({ tagName: 'a', attribs: { ...attrs, href: safeLink(attrs.href) ? attrs.href : '', rel: 'noopener noreferrer' } }),
+    a: (_tag, attrs) => ({ tagName: 'a', attribs: { ...attrs, href: safeLink(attrs.href) ? (linkMap ? translateHref(attrs.href, linkMap) : attrs.href) : '', rel: 'noopener noreferrer' } }),
     img: (_tag, attrs) => ({ tagName: 'img', attribs: { ...attrs, alt: attrs.alt || '', loading: 'lazy', decoding: 'async' } }),
   },
   exclusiveFilter: (frame) => frame.tag === 'img' && !localMedia(frame.attribs.src),

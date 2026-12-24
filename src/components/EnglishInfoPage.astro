@@ -1,0 +1,38 @@
+---
+import DefaultLayout from '../layouts/DefaultLayout.astro'
+import EnglishHero from './EnglishHero.astro'
+import HeroDetails from './HeroDetails.astro'
+import type { ComponentProps } from 'astro/types'
+
+/**
+ * Static English text page: hero, notice and titled paragraphs, with an optional trailing slot.
+ * Mirrors the structure of the Ukrainian volunteer, support, contact, privacy and personal-data pages.
+ * `pageTitle` is the <title>/meta title when it differs from the visible heading.
+ */
+interface Props {
+  title: string
+  description: string
+  art: ComponentProps<typeof EnglishHero>['art']
+  legal?: boolean
+  pageTitle?: string
+  notice: string
+  sections?: readonly (readonly [string, string])[]
+}
+const { title, description, art, legal = false, pageTitle = title, notice, sections = [] } = Astro.props
+---
+
+<DefaultLayout title={pageTitle} description={description}>
+  <EnglishHero title={title} description={description} art={art} legal={legal}>{art === 'volunteer' && <HeroDetails locale="en" kind="volunteer" />}</EnglishHero>
+  <div class="shell section reading" id={art === 'volunteer' ? 'volunteer-details' : undefined}>
+    <p class="notice">{notice}</p>
+    {
+      sections.map(([heading, text]) => (
+        <section class="text-section">
+          <h2>{heading}</h2>
+          <p>{text}</p>
+        </section>
+      ))
+    }
+    <slot />
+  </div>
+</DefaultLayout>

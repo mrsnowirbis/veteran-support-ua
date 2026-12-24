@@ -1,0 +1,145 @@
+---
+import PageIntro from './PageIntro.astro'
+import { ui } from '../i18n/ui'
+
+/**
+ * Page intro with the site's existing local watercolor artwork, used by every English page that has a hero.
+ * One shared layout replaces a copy of the same scoped CSS in each page. Images are the existing files in
+ * public/images (no duplicates); the artwork is decorative (empty alt, aria-hidden).
+ * `legal` selects the shorter privacy-style layout used by the privacy and personal-data pages.
+ */
+const arts = {
+  recovery: ['recovery-path-to-light', 571],
+  stories: ['stories-life-paths', 498],
+  films: ['films-screen-stories', 429],
+  education: ['education-new-horizons', 454],
+  events: ['events-together-mosaic', 441],
+  volunteer: ['volunteer-bridge-together', 441],
+  support: ['help-contribution-heart', 441],
+  contact: ['contacts-connection-together', 441],
+  help: ['get-help-warm-welcome', 546],
+  charter: ['statut-oak-principles', 515],
+  privacy: ['privacy-garden', 498],
+  personalData: ['personal-data-safe-letters', 468],
+} as const
+
+interface Props {
+  title: string
+  description: string
+  art: keyof typeof arts
+  legal?: boolean
+}
+const { title, description, art, legal = false } = Astro.props
+const [file, mobileHeight] = arts[art]
+const strings = ui.en
+---
+
+<div class:list={['en-hero', { 'en-hero-document': legal }]}>
+  <PageIntro
+    title={title}
+    description={description}
+    eyebrow={strings.siteTitle}
+    homeHref="/en/"
+    homeLabel={strings.routes.home}
+  ><slot /></PageIntro>
+  <picture class:list={['en-hero-art', 'ratio-' + mobileHeight]}>
+    <source
+      media="(max-width: 900px)"
+      srcset={`/images/${file}-mobile.webp`}
+      type="image/webp"
+      width="780"
+      height={mobileHeight}
+    />
+    <img src={`/images/${file}.webp`} width="1600" height="640" alt="" aria-hidden="true" decoding="async" />
+  </picture>
+</div>
+
+<style>
+  .en-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(380px, 36vw, 640px);
+    background: var(--background-color);
+  }
+
+  .en-hero :global(.page-intro) {
+    background: transparent;
+  }
+
+  .en-hero :global(.page-intro h1) {
+    max-width: min(42%, 32rem);
+  }
+
+  .en-hero :global(.page-intro .lead) {
+    max-width: min(36%, 28rem);
+  }
+
+  .en-hero-art {
+    position: absolute;
+    z-index: -1;
+    inset: 7% 0;
+    display: block;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent 36%, black 48%), linear-gradient(transparent, black 12%, black 88%, transparent);
+    mask-composite: intersect;
+  }
+
+  .en-hero-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+  }
+
+  /* Legal pages: height follows the copy, artwork fills the hero. */
+  .en-hero-document {
+    min-height: 0;
+  }
+
+  .en-hero-document :global(.page-intro h1) {
+    max-width: min(46%, 38rem);
+  }
+
+  .en-hero-document .en-hero-art {
+    inset: 0;
+    mask-image: linear-gradient(90deg, transparent 44%, black 54%), linear-gradient(transparent, black 12%, black 88%, transparent);
+  }
+
+  @media (max-width: 900px) {
+    .en-hero {
+      min-height: 0;
+    }
+
+    .en-hero :global(.page-intro) {
+      padding-block-end: 24px;
+    }
+
+    .en-hero :global(.page-intro h1) {
+      max-width: 25ch;
+    }
+
+    .en-hero :global(.page-intro .lead) {
+      max-width: 57ch;
+    }
+
+    .en-hero-art,
+    .en-hero-document .en-hero-art {
+      position: relative;
+      inset: auto;
+      mask-image: linear-gradient(transparent, black 10%, black 94%, transparent);
+    }
+
+    .en-hero-art img {
+      height: auto;
+    }
+
+    .ratio-429 { aspect-ratio: 780 / 429; }
+    .ratio-441 { aspect-ratio: 780 / 441; }
+    .ratio-454 { aspect-ratio: 780 / 454; }
+    .ratio-468 { aspect-ratio: 780 / 468; }
+    .ratio-498 { aspect-ratio: 780 / 498; }
+    .ratio-515 { aspect-ratio: 780 / 515; }
+    .ratio-546 { aspect-ratio: 780 / 546; }
+    .ratio-571 { aspect-ratio: 780 / 571; }
+  }
+</style>

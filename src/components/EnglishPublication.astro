@@ -1,0 +1,171 @@
+---
+import { render } from 'astro:content'
+import DefaultLayout from '../layouts/DefaultLayout.astro'
+import SafeContent from './SafeContent.astro'
+import YouTubeVideo from './YouTubeVideo.astro'
+import { routePath } from '../i18n/config'
+import { articleCopy, sectionCopy } from '../i18n/en-content'
+import {
+  alternatesOf,
+  buildArticleView,
+  buildLinkMap,
+  kindRoute,
+  resolveRelated,
+  translationKinds,
+} from '../i18n/translations'
+import { ui } from '../i18n/ui'
+import { localMedia } from '../utils/content'
+import { roundTableEvent, splitEventVideoContent } from '../utils/event-video'
+import { loadTranslations, type Pair } from '../utils/translations'
+
+/**
+ * English article page for one validated pair. Text comes from the English entry; dates, media and URLs
+ * come from the Ukrainian original, so no media file is duplicated.
+ * Videos: a valid YouTube URL of the original is shown with the same trusted privacy-enhanced player
+ * (youtube-nocookie, no autoplay) with an English iframe title and link label; the page opts into the
+ * narrow frame-src exception. The audio language is not asserted: the note says "may be in Ukrainian".
+ */
+interface Props {
+  pair: Pair
+}
+const { pair } = Astro.props
+const kind = pair.kind
+const view = buildArticleView(kind, pair.uk, pair.en)
+const copy = sectionCopy[kind]
+const mark = ui.en.language
+const { Content } = await render(pair.en)
+const translations = await loadTranslations()
+
+// Internal Markdown links resolve only through the explicit table of known pairs and site pages.
+const linkMap = buildLinkMap(translationKinds.flatMap((item) => translations[item].pairs))
+
+// Related materials of a story: English counterpart when published, otherwise the marked Ukrainian original.
+const relatedIds = kind === 'stories' ? ((pair.uk.data as { relatedMaterials?: { id: string }[] }).relatedMaterials ?? []).map((ref) => ref.id) : []
+const related = resolveRelated('recovery', relatedIds, translations.recovery.ukVisible, translations.recovery.pairs)
+
+// The approved round-table event keeps its player at the placement link, as on the Ukrainian page.
+const roundTable = kind === 'events' && pair.uk.id === roundTableEvent.id
+const roundTableParts = roundTable ? splitEventVideoContent(pair.en.rendered?.html ?? '', roundTableEvent.videoUrl) : undefined
+const hasPlayer = roundTable || view.videos.some((video) => video.embed)
+---
+
+<DefaultLayout
+  title={view.title}
+  description={`${view.title}. ${view.description}`}
+  image={view.image}
+  type="article"
+  alternates={alternatesOf(pair)}
+  allowYouTube={hasPlayer}
+>
+  <article class="shell reading section publication">
+    <a class="back-link" href={routePath('en', kindRoute[kind])}>← {copy.back}</a>
+    <h1>{view.title}</h1>
+    {view.demo && <p class="notice">{articleCopy.demoNotice}</p>}
+    {view.published && <p class="muted"><time datetime={view.published.iso}>{view.published.label}</time></p>}
+    {view.eventTime && <p><time datetime={view.eventTime.iso}>{view.eventTime.label}</time></p>}
+    {view.facts.map((fact) => fact && <p>{fact}</p>)}
+    <p class="lead">{view.description}</p>
+    <p class="muted translation-note">
+      {articleCopy.translationNote}
+      <a href={pair.ukPath} lang="uk" hreflang="uk">{pair.uk.data.title}</a>
+      <span class="ukrainian-mark" aria-hidden="true">{mark.ukrainianMark}</span>
+      <span class="sr-only"> ({mark.ukrainianHint})</span>
+    </p>
+    {view.credits.length > 0 && <div class="film-credits">{view.credits.map((line) => <p>{line}</p>)}</div>}
+    {
+      view.image &&
+        (localMedia(view.image) ? (
+          <img class="publication-image" src={view.image} alt={view.imageAlt} loading="eager" decoding="async" />
+        ) : (
+          <p><a href={view.image} rel="noopener noreferrer">{articleCopy.imageExternal}</a></p>
+        ))
+    }
+    {
+      roundTable && roundTableParts ? (
+        <>
+          <SafeContent linkMap={linkMap}><Fragment set:html={roundTableParts[0]} /></SafeContent>
+          <div id="video-recording">
+            <YouTubeVideo url={roundTableEvent.videoUrl} title={view.title} linkLabel={articleCopy.watchOnYouTube} />
+            <p class="muted">{articleCopy.videoNote}</p>
+          </div>
+          <SafeContent linkMap={linkMap}><Fragment set:html={roundTableParts[1]} /></SafeContent>
+        </>
+      ) : (
+        <SafeContent linkMap={linkMap}><Content /></SafeContent>
+      )
+    }
+    {view.notice && <p class="notice">{view.notice}</p>}
+    {
+      view.videos.length > 0 && kind === 'films' && (
+        <>
+          <p class="muted">{articleCopy.videoNote}</p>
+          {view.videos.map((video) => (
+            <section class="category-section">
+              <h2>{video.label}</h2>
+              {video.embed ? (
+                <YouTubeVideo url={video.href} title={video.title} linkLabel={articleCopy.watchOnYouTube} />
+              ) : (
+                <p><a href={video.href} rel="noopener noreferrer">{articleCopy.watchOnYouTube}</a></p>
+              )}
+              {video.description && <p>{video.description}</p>}
+            </section>
+          ))}
+        </>
+      )
+    }
+    {
+      view.videos.length > 0 && kind !== 'films' && (
+        <>
+          {view.videos.map((video) =>
+            video.embed ? (
+              <YouTubeVideo url={video.href} title={video.title} linkLabel={articleCopy.watchOnYouTube} />
+            ) : (
+              <p><a href={video.href} rel="noopener noreferrer">{video.label}</a></p>
+            ),
+          )}
+          <p class="muted">{articleCopy.videoNote}</p>
+        </>
+      )
+    }
+    {view.source && <p>{articleCopy.source}: {view.source}</p>}
+    {view.links.map((link) => <p><a href={link.href} rel="noopener noreferrer">{link.label}</a></p>)}
+    {
+      related.length > 0 && (
+        <section class="category-section" aria-labelledby="related-materials">
+          <h2 id="related-materials">{articleCopy.relatedHeading}</h2>
+          <ul class="related-links">
+            {related.map((item) => (
+              <li>
+                {item.fallback ? (
+                  <>
+                    <a href={item.href} lang="uk" hreflang="uk">{item.title}</a>
+                    <span class="ukrainian-mark" aria-hidden="true">{mark.ukrainianMark}</span>
+                    <span class="sr-only"> ({mark.ukrainianHint})</span>
+                  </>
+                ) : (
+                  <a href={item.href}>{item.title}</a>
+                )}
+              </li>
+            ))}
+          </ul>
+          {related.some((item) => item.fallback) && <p class="muted">{articleCopy.relatedUkrainianNote}</p>}
+        </section>
+      )
+    }
+  </article>
+</DefaultLayout>
+
+<style>
+  .publication { overflow-wrap: anywhere; }
+  .film-credits { margin-block: 1rem 1.5rem; }
+  .publication-image { display: block; width: 100%; height: auto; max-height: 38rem; object-fit: contain; border-radius: 1rem; margin-block: 1.5rem; }
+  .ukrainian-mark {
+    margin-inline-start: 0.35em;
+    padding: 0 0.3em;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 0.7em;
+    line-height: 1.4;
+    vertical-align: middle;
+  }
+</style>

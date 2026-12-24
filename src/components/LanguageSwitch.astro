@@ -1,0 +1,59 @@
+---
+import { locales, type Locale } from '../i18n/config'
+import { ui } from '../i18n/ui'
+
+interface Props {
+  locale: Locale
+  /** Real counterparts only. Rendered when at least two languages exist for this page. */
+  alternates: Partial<Record<Locale, string>>
+}
+const { locale, alternates } = Astro.props
+const available = locales.filter((code) => alternates[code])
+const strings = ui[locale].language
+---
+
+{
+  available.length > 1 && (
+    <div class="language-switch" role="group" aria-label={strings.label}>
+      <ul>
+        {available.map((code) => (
+          <li>
+            <a
+              href={alternates[code]}
+              lang={code}
+              hreflang={code}
+              aria-current={code === locale ? 'true' : undefined}
+              aria-label={strings.names[code]}
+            >
+              <span aria-hidden="true">{code.toUpperCase()}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style>
+  .language-switch ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .language-switch a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .language-switch a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

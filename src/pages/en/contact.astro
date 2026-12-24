@@ -1,0 +1,18 @@
+---
+import EnglishInfoPage from '../../components/EnglishInfoPage.astro'
+
+// No contact details, forms or requests: the Ukrainian page has none either.
+const sections = [
+  ['Email', 'A temporary placeholder for contact. The address has not been provided yet.'],
+  ['Phone', 'A temporary placeholder for contact. The number has not been provided yet.'],
+  ['Where we work', 'Where we work and the hours when we can be reached are being confirmed. Requests through the website are not accepted at the moment.'],
+] as const
+---
+
+<EnglishInfoPage
+  title="Contact"
+  description="Let’s stay in touch — verified contact details will appear here."
+  art="contact"
+  notice="Preliminary content: the texts and factual details still need the team’s approval."
+  sections={sections}
+/>

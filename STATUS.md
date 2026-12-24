@@ -1,5 +1,7 @@
 # DONE
 
+- 2026-12-24: December production reconciliation. Bilingual UK/EN site (30 English pages, 16 translated articles), legal pages and reviewed layout refinements already deployed. Primary xn--80aaco6a0as7a0f1cbd.org, secondary xn--80aaco6a0as7a0f1cbd.xn--j1amh redirects permanently preserving path/query, admin redirects temporarily to original Pages origin. Primary canonical is now default SITE_URL; noindex preserved. Local review build 61 pages; lint, TypeScript and 36 tests passed; all 165 generated files byte-identical to the deployed domain build. Source review branch based on faf19ef. No changes to CMS authorization or branch protection; English CMS editing, live OAuth and publishing require follow-up testing after merge. Privacy texts, contacts and charter still await organization approval/materials. Internal working notes and drafts remain in private local backup.
+
 - 2026-10-15: PREPARED FOR REVIEW header Statut alignment on
   codex/header-statut-under-logo, from main b7082e7 (About restoration PR #47
   squash-merged and verified in production). Only Header.astro scoped CSS

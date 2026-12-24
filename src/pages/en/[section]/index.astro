@@ -1,0 +1,18 @@
+---
+import EnglishListing from '../../../components/EnglishListing.astro'
+import { sectionSegment } from '../../../i18n/config'
+import { kindRoute, translationKinds, type TranslationKind } from '../../../i18n/translations'
+
+// One page per existing Ukrainian section: /en/recovery/, /en/stories/, /en/film-therapy/, /en/education/, /en/events/.
+export function getStaticPaths() {
+  return translationKinds.map((kind) => ({
+    params: { section: sectionSegment('en', kindRoute[kind]) },
+    props: { kind },
+  }))
+}
+interface Props {
+  kind: TranslationKind
+}
+---
+
+<EnglishListing kind={Astro.props.kind} />

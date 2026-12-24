@@ -1,0 +1,21 @@
+---
+import EnglishInfoPage from '../../components/EnglishInfoPage.astro'
+import { routePath } from '../../i18n/config'
+
+const sections = [
+  ['Financial support', 'Payment details and the reporting procedure have not been provided yet. Payments are not accepted through the website.'],
+  ['Partnership', 'A place for agreed forms of cooperation with organisations and specialists.'],
+  ['Information support', 'It will be possible to share only verified and approved project materials.'],
+  ['Help with resources', 'A confirmed list of needs will be published once the team has approved it.'],
+] as const
+---
+
+<EnglishInfoPage
+  title="How to help"
+  description="Choose the way of being there that suits you."
+  art="support"
+  notice="Preliminary content: the texts and factual details still need the team’s approval."
+  sections={sections}
+>
+  <a class="button" href={routePath('en', 'contact')}>Go to contact →</a>
+</EnglishInfoPage>

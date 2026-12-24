@@ -1,0 +1,25 @@
+---
+import EnglishInfoPage from '../../components/EnglishInfoPage.astro'
+import { routePath } from '../../i18n/config'
+
+const sections = [
+  [
+    'Areas of involvement',
+    'Planned areas: working with materials, organising events, information support and helping the team.',
+  ],
+  [
+    'How to get involved',
+    'A description of roles, requirements and how new volunteers get to know the team is still being prepared. Current ways to get in touch will appear on the contact page.',
+  ],
+] as const
+---
+
+<EnglishInfoPage
+  title="Become a volunteer"
+  description="Your time and skills can become support for others."
+  art="volunteer"
+  notice="Preliminary content: the texts and factual details still need the team’s approval."
+  sections={sections}
+>
+  <a class="button" href={routePath('en', 'contact')}>Go to contact →</a>
+</EnglishInfoPage>

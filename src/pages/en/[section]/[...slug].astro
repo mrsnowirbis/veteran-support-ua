@@ -1,0 +1,23 @@
+---
+import EnglishPublication from '../../../components/EnglishPublication.astro'
+import { sectionSegment } from '../../../i18n/config'
+import { enSlugOf, kindRoute, translationKinds } from '../../../i18n/translations'
+import { loadTranslations, type Pair } from '../../../utils/translations'
+
+// Only validated, visible English entries with a visible Ukrainian original get a page.
+// loadTranslations() throws on missing or duplicate pairs, so a bad pairing fails the build.
+export async function getStaticPaths() {
+  const data = await loadTranslations()
+  return translationKinds.flatMap((kind) =>
+    data[kind].pairs.map((pair) => ({
+      params: { section: sectionSegment('en', kindRoute[kind]), slug: enSlugOf(kind, pair.en, pair.uk) },
+      props: { pair },
+    })),
+  )
+}
+interface Props {
+  pair: Pair
+}
+---
+
+<EnglishPublication pair={Astro.props.pair} />

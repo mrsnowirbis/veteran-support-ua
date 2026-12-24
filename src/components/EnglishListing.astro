@@ -1,0 +1,148 @@
+---
+import { parseDocument, DomUtils } from 'htmlparser2'
+import DefaultLayout from '../layouts/DefaultLayout.astro'
+import EnglishHero from './EnglishHero.astro'
+import HeroDetails from './HeroDetails.astro'
+import ContentCard from './ContentCard.astro'
+import { routePath } from '../i18n/config'
+import { educationCategories, recoveryCategories } from '../i18n/categories'
+import { listingCopy, sectionCopy } from '../i18n/en-content'
+import { buildArticleView, kindRoute, ukPathOf, untranslated, type TranslationKind } from '../i18n/translations'
+import { ui } from '../i18n/ui'
+import { localMedia } from '../utils/content'
+import { loadTranslations } from '../utils/translations'
+
+/**
+ * English section listing. It lists only entries that have a real, published English translation.
+ * Ukrainian-only entries appear in a separate, clearly marked block of links to the originals.
+ */
+interface Props {
+  kind: TranslationKind
+}
+const { kind } = Astro.props
+const copy = sectionCopy[kind]
+const mark = ui.en.language
+const { pairs, ukVisible } = (await loadTranslations())[kind]
+const ukOnly = untranslated(ukVisible, pairs)
+const items = pairs
+  .map((pair) => ({ pair, view: buildArticleView(kind, pair.uk, pair.en) }))
+  .sort((a, b) => (kind === 'events' ? +new Date(b.view.eventTime?.iso ?? 0) - +new Date(a.view.eventTime?.iso ?? 0) : 0))
+const categories =
+  kind === 'recovery'
+    ? recoveryCategories.map((item) => item.en as string)
+    : kind === 'education'
+      ? educationCategories.map((item) => item.en as string)
+      : []
+// Education has no cover field; reuse the first local image of the English Markdown, like the Ukrainian listing.
+const markdownCover = (html = '') =>
+  DomUtils.findOne((node) => node.name === 'img' && localMedia(node.attribs.src), parseDocument(html).children, true)?.attribs.src
+const imageOf = (item: (typeof items)[number]) =>
+  item.view.image ?? (kind === 'education' ? markdownCover(item.pair.en.rendered?.html) : undefined)
+const hasYouTubeThumbnails = items.some((item) => !imageOf(item) && item.view.videos[0]?.embed)
+const ukSection = routePath('uk', kindRoute[kind])
+---
+
+<DefaultLayout title={copy.title} description={copy.description} allowYouTubeThumbnails={hasYouTubeThumbnails}>
+  <EnglishHero title={copy.title} description={copy.description} art={kind}><HeroDetails locale="en" kind={kind} categories={categories} /></EnglishHero>
+  <div class="shell section" id="section-materials">
+    {items.some((item) => item.view.demo) && <p class="notice">{listingCopy.demoNotice}</p>}
+
+    {
+      categories.length > 0 ? (
+        categories.map((name, i) => {
+          const inCategory = items.filter((item) => item.view.category === name)
+          return (
+            <section class="category-section" id={'category-' + i}>
+              <h2>{name}</h2>
+              {inCategory.length > 0 ? (
+                <div class="card-grid">
+                  {inCategory.map((item, index) => (
+                    <ContentCard
+                      title={item.view.title}
+                      description={item.view.description}
+                      href={item.pair.enPath}
+                      image={imageOf(item)}
+                      youtubeUrl={item.view.videos[0]?.href}
+                      meta={item.view.cardMeta}
+                      demo={item.view.demo}
+                      demoLabel={listingCopy.demoTag}
+                      index={index}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p class="muted">{listingCopy.emptyCategory}</p>
+              )}
+            </section>
+          )
+        })
+      ) : (
+        <section class="category-section">
+          <h2>{copy.heading}</h2>
+          {items.length > 0 ? (
+            <div class="card-grid">
+              {items.map((item, index) => (
+                <ContentCard
+                  title={item.view.title}
+                  description={item.view.description}
+                  href={item.pair.enPath}
+                  image={imageOf(item)}
+                  youtubeUrl={item.view.videos[0]?.href}
+                  category={item.view.cardCategory}
+                  meta={item.view.cardMeta}
+                  demo={item.view.demo}
+                  demoLabel={listingCopy.demoTag}
+                  index={index}
+                />
+              ))}
+            </div>
+          ) : (
+            <p class="muted">{copy.empty}</p>
+          )}
+        </section>
+      )
+    }
+    {
+      ukOnly.length > 0 && (
+        <section class="category-section" aria-labelledby="ukrainian-only">
+          <h2 id="ukrainian-only">{listingCopy.ukOnlyHeading}</h2>
+          <p>{listingCopy.ukOnlyIntro}</p>
+          <ul class="ukrainian-list">
+            {ukOnly.map((entry) => (
+              <li>
+                <a href={ukPathOf(kind, entry)} lang="uk" hreflang="uk">
+                  {entry.data.title}
+                </a>
+                <span class="ukrainian-mark" aria-hidden="true">{mark.ukrainianMark}</span>
+                <span class="sr-only"> ({mark.ukrainianHint})</span>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href={ukSection} hreflang="uk">
+              {listingCopy.openUkrainianSection}
+            </a>
+            <span class="ukrainian-mark" aria-hidden="true">{mark.ukrainianMark}</span>
+            <span class="sr-only"> ({mark.ukrainianHint})</span>
+          </p>
+        </section>
+      )
+    }
+  </div>
+</DefaultLayout>
+
+<style>
+  .ukrainian-list {
+    padding-inline-start: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+  .ukrainian-mark {
+    margin-inline-start: 0.35em;
+    padding: 0 0.3em;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 0.7em;
+    line-height: 1.4;
+    vertical-align: middle;
+  }
+</style>

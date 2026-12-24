@@ -556,3 +556,451 @@ collections:
         editor_components:
           - image
         sanitize_preview: true
+
+  # English translations: shared original media and publication workflow.
+  - name: en_events
+    label: Події — EN
+    label_singular: Переклад події
+    folder: src/content/en/events
+    media_folder: /public/uploads/events
+    public_folder: /uploads/events
+    create: true
+    delete: false
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    editor:
+      preview: false
+    fields:
+      - name: title
+        label: Заголовок (EN)
+        widget: string
+        required: true
+      - name: translationOf
+        label: Український оригінал
+        widget: relation
+        collection: events
+        search_fields:
+          - title
+        display_fields:
+          - title
+        value_field: '{{slug}}'
+        required: true
+        multiple: false
+        hint: Виберіть опублікований український матеріал. Один оригінал — один опублікований переклад. Не змінюйте зв’язок існуючого перекладу без узгодження.
+      - name: slug
+        widget: hidden
+        default: ''
+        required: false
+      - name: description
+        label: Короткий опис (EN)
+        widget: text
+        required: true
+      - name: location
+        label: Місце (EN)
+        widget: string
+        required: false
+      - name: imageAlt
+        label: Опис обкладинки (EN)
+        widget: string
+        required: false
+      - name: draft
+        label: Приховати на сайті (чернетка)
+        widget: boolean
+        default: true
+        required: false
+        hint: Вимкніть лише після перевірки перекладу. Остаточне рішення — за адміністратором.
+      - name: demo
+        label: Демонстраційний приклад
+        widget: boolean
+        default: false
+        required: false
+        hint: Приклади не потрапляють у звичайну production-збірку.
+      - name: body
+        label: Повний текст (EN)
+        widget: markdown
+        required: false
+        hint: Пишіть англійською. Збережіть джерела та посилання. Обкладинка й відео успадковуються з оригіналу.
+        modes:
+          - rich_text
+        buttons:
+          - bold
+          - italic
+          - heading-two
+          - heading-three
+          - quote
+          - bulleted-list
+          - numbered-list
+          - link
+        editor_components:
+          - image
+        sanitize_preview: true
+  - name: en_stories
+    label: Історії — EN
+    label_singular: Переклад історії
+    folder: src/content/en/stories
+    media_folder: /public/uploads/stories
+    public_folder: /uploads/stories
+    create: true
+    delete: false
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    editor:
+      preview: false
+    fields:
+      - name: title
+        label: Заголовок (EN)
+        widget: string
+        required: true
+      - name: translationOf
+        label: Український оригінал
+        widget: relation
+        collection: stories
+        search_fields:
+          - title
+        display_fields:
+          - title
+        value_field: 'slug'
+        required: true
+        multiple: false
+        hint: Виберіть опублікований український матеріал. Один оригінал — один опублікований переклад. Не змінюйте зв’язок існуючого перекладу без узгодження.
+      - name: slug
+        widget: hidden
+        default: ''
+        required: false
+      - name: excerpt
+        label: Короткий вступ (EN)
+        widget: text
+        required: true
+      - name: publishedDate
+        widget: hidden
+        required: false
+      - name: source
+        label: Джерело (EN)
+        widget: string
+        required: false
+      - name: draft
+        label: Приховати на сайті (чернетка)
+        widget: boolean
+        default: true
+        required: false
+        hint: Вимкніть лише після перевірки перекладу. Остаточне рішення — за адміністратором.
+      - name: demo
+        label: Демонстраційний приклад
+        widget: boolean
+        default: false
+        required: false
+        hint: Приклади не потрапляють у звичайну production-збірку.
+      - name: body
+        label: Повний текст (EN)
+        widget: markdown
+        required: false
+        hint: Пишіть англійською. Збережіть джерела та посилання. Обкладинка й відео успадковуються з оригіналу.
+        modes:
+          - rich_text
+        buttons:
+          - bold
+          - italic
+          - heading-two
+          - heading-three
+          - quote
+          - bulleted-list
+          - numbered-list
+          - link
+        editor_components:
+          - image
+        sanitize_preview: true
+  - name: en_recovery
+    label: Матеріали для відновлення — EN
+    label_singular: Переклад матеріалу
+    folder: src/content/en/recovery
+    media_folder: /public/uploads/recovery
+    public_folder: /uploads/recovery
+    create: true
+    delete: false
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    editor:
+      preview: false
+    fields:
+      - name: title
+        label: Заголовок (EN)
+        widget: string
+        required: true
+      - name: translationOf
+        label: Український оригінал
+        widget: relation
+        collection: recovery
+        search_fields:
+          - title
+        display_fields:
+          - title
+        value_field: 'slug'
+        required: true
+        multiple: false
+        hint: Виберіть опублікований український матеріал. Один оригінал — один опублікований переклад. Не змінюйте зв’язок існуючого перекладу без узгодження.
+      - name: slug
+        widget: hidden
+        default: ''
+        required: false
+      - name: description
+        label: Короткий опис (EN)
+        widget: text
+        required: true
+      - name: category
+        label: Категорія (EN)
+        widget: select
+        required: true
+        hint: Виберіть англійський відповідник категорії оригіналу.
+        options:
+          - Stabilization exercises
+          - Mindfulness
+          - Psychological guidance
+          - Psychoeducation
+          - Creative recovery
+      - name: publishedDate
+        widget: hidden
+        required: false
+      - name: updatedDate
+        widget: hidden
+        required: false
+      - name: author
+        label: Авторство / джерело (EN)
+        widget: string
+        required: true
+      - name: draft
+        label: Приховати на сайті (чернетка)
+        widget: boolean
+        default: true
+        required: false
+        hint: Вимкніть лише після перевірки перекладу. Остаточне рішення — за адміністратором.
+      - name: demo
+        label: Демонстраційний приклад
+        widget: boolean
+        default: false
+        required: false
+        hint: Приклади не потрапляють у звичайну production-збірку.
+      - name: body
+        label: Повний текст (EN)
+        widget: markdown
+        required: false
+        hint: Пишіть англійською. Збережіть джерела та посилання. Обкладинка й відео успадковуються з оригіналу.
+        modes:
+          - rich_text
+        buttons:
+          - bold
+          - italic
+          - heading-two
+          - heading-three
+          - quote
+          - bulleted-list
+          - numbered-list
+          - link
+        editor_components:
+          - image
+        sanitize_preview: true
+  - name: en_films
+    label: Кінотерапія — EN
+    label_singular: Переклад фільму
+    folder: src/content/en/films
+    media_folder: /public/uploads/films
+    public_folder: /uploads/films
+    create: true
+    delete: false
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    editor:
+      preview: false
+    fields:
+      - name: title
+        label: Заголовок (EN)
+        widget: string
+        required: true
+      - name: translationOf
+        label: Український оригінал
+        widget: relation
+        collection: films
+        search_fields:
+          - title
+        display_fields:
+          - title
+        value_field: '{{slug}}'
+        required: true
+        multiple: false
+        hint: Виберіть опублікований український матеріал. Один оригінал — один опублікований переклад. Не змінюйте зв’язок існуючого перекладу без узгодження.
+      - name: slug
+        widget: hidden
+        default: ''
+        required: false
+      - name: description
+        label: Короткий опис (EN)
+        widget: text
+        required: true
+      - name: themes
+        label: Теми (EN)
+        widget: list
+        required: true
+        field:
+          name: theme
+          label: Тема (EN)
+          widget: string
+          required: true
+      - name: contentWarning
+        label: Попередження (EN)
+        widget: string
+        required: false
+      - name: studio
+        label: Студія (EN)
+        widget: string
+        required: false
+      - name: author
+        label: Авторство (EN)
+        widget: string
+        required: false
+      - name: participants
+        label: Учасники (EN)
+        widget: text
+        required: false
+      - name: videos
+        label: Назви та описи серій (EN)
+        widget: list
+        required: false
+        default: []
+        hint: Перекладіть назви й описи в тому самому порядку, що в оригіналі. URL відео успадковуються автоматично.
+        fields:
+          - name: title
+            label: Назва серії (EN)
+            widget: string
+            required: false
+          - name: description
+            label: Опис серії (EN)
+            widget: text
+            required: false
+      - name: draft
+        label: Приховати на сайті (чернетка)
+        widget: boolean
+        default: true
+        required: false
+        hint: Вимкніть лише після перевірки перекладу. Остаточне рішення — за адміністратором.
+      - name: demo
+        label: Демонстраційний приклад
+        widget: boolean
+        default: false
+        required: false
+        hint: Приклади не потрапляють у звичайну production-збірку.
+      - name: body
+        label: Повний текст (EN)
+        widget: markdown
+        required: false
+        hint: Пишіть англійською. Збережіть джерела та посилання. Обкладинка й відео успадковуються з оригіналу.
+        modes:
+          - rich_text
+        buttons:
+          - bold
+          - italic
+          - heading-two
+          - heading-three
+          - quote
+          - bulleted-list
+          - numbered-list
+          - link
+        editor_components:
+          - image
+        sanitize_preview: true
+  - name: en_education
+    label: Освіта — EN
+    label_singular: Переклад освітнього матеріалу
+    folder: src/content/en/education
+    media_folder: /public/uploads/education
+    public_folder: /uploads/education
+    create: true
+    delete: false
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    editor:
+      preview: false
+    fields:
+      - name: title
+        label: Заголовок (EN)
+        widget: string
+        required: true
+      - name: translationOf
+        label: Український оригінал
+        widget: relation
+        collection: education
+        search_fields:
+          - title
+        display_fields:
+          - title
+        value_field: '{{slug}}'
+        required: true
+        multiple: false
+        hint: Виберіть опублікований український матеріал. Один оригінал — один опублікований переклад. Не змінюйте зв’язок існуючого перекладу без узгодження.
+      - name: slug
+        widget: hidden
+        default: ''
+        required: false
+      - name: description
+        label: Короткий опис (EN)
+        widget: text
+        required: true
+      - name: category
+        label: Категорія (EN)
+        widget: select
+        required: true
+        hint: Виберіть англійський відповідник категорії оригіналу.
+        options:
+          - Learning
+          - Retraining
+          - Courses
+          - Programmes for veterans
+          - Grants and scholarships
+          - Employment
+          - Remote professions
+      - name: provider
+        label: Організатор (EN)
+        widget: string
+        required: false
+      - name: publishedDate
+        widget: hidden
+        required: false
+      - name: draft
+        label: Приховати на сайті (чернетка)
+        widget: boolean
+        default: true
+        required: false
+        hint: Вимкніть лише після перевірки перекладу. Остаточне рішення — за адміністратором.
+      - name: demo
+        label: Демонстраційний приклад
+        widget: boolean
+        default: false
+        required: false
+        hint: Приклади не потрапляють у звичайну production-збірку.
+      - name: body
+        label: Повний текст (EN)
+        widget: markdown
+        required: false
+        hint: Пишіть англійською. Збережіть джерела та посилання. Обкладинка й відео успадковуються з оригіналу.
+        modes:
+          - rich_text
+        buttons:
+          - bold
+          - italic
+          - heading-two
+          - heading-three
+          - quote
+          - bulleted-list
+          - numbered-list
+          - link
+        editor_components:
+          - image
+        sanitize_preview: true
